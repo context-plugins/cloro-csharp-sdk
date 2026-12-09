@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using CloroDev.Core.Extensions;
+using CloroDev.Core.Models;
+using CloroDev.Core.Validation;
+using CloroDev.Core.Validation.Attributes;
+
+namespace CloroDev.Models;
+
+public record ResultAiModeMonitorResponse
+{
+    /// <summary>
+    /// AI Mode's response text
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("text")]
+    public string? Text { get; init; }
+
+    /// <summary>
+    /// A URL to the full HTML of the response.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("html")]
+    [Format(FormatKind.Uri)]
+    public string? Html { get; init; }
+
+    /// <summary>
+    /// Array of sources referenced in the response
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("sources")]
+    public IReadOnlyList<Source8>? Sources { get; init; }
+
+    /// <summary>
+    /// Inline citation pills extracted from the AI Mode answer. Each entry is one (pill, source) pair: when a pill cites N sources (Google's <c>[Label +N]</c> chips), the array contains N entries sharing the same <c>citationPillId</c> but carrying per-source <c>label</c>, <c>url</c>, and <c>domain</c>. Group by <c>citationPillId</c> to recover the pill-level structure. Omitted from <c>result</c> when the answer carries no pills.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("citationPills")]
+    public IReadOnlyList<CitationPill6>? CitationPills { get; init; }
+
+    /// <summary>
+    /// AI Mode's response formatted in Markdown (included when include.markdown is true). Converted from Google's live page, so element order can shift as Google updates its markup.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("markdown")]
+    public string? Markdown { get; init; }
+
+    /// <summary>
+    /// Inline place cards extracted from the response
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("places")]
+    public IReadOnlyList<GooglePlace>? Places { get; init; }
+
+    /// <summary>
+    /// Shopping product information extracted from the response
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("shoppingCards")]
+    public IReadOnlyList<ShoppingCard3>? ShoppingCards { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ads")]
+    public AdsVariantUmjdrg? Ads { get; init; }
+
+    /// <summary>
+    /// Inline product cards found within the AI response text
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("inlineProducts")]
+    public IReadOnlyList<GoogleInlineProduct>? InlineProducts { get; init; }
+
+    /// <summary>
+    /// Inline video cards embedded in the AI response (currently YouTube)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("videos")]
+    public IReadOnlyList<Videos1>? Videos { get; init; }
+
+    /// <summary>
+    /// GPS-enriched location data extracted from the response
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("map")]
+    public IReadOnlyList<GoogleMapPlace>? Map { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ResultAiModeMonitorResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Text.ValueEquals(other.Text)
+            && Html.ValueEquals(other.Html)
+            && Sources.ValueEquals(other.Sources)
+            && CitationPills.ValueEquals(other.CitationPills)
+            && Markdown.ValueEquals(other.Markdown)
+            && Places.ValueEquals(other.Places)
+            && ShoppingCards.ValueEquals(other.ShoppingCards)
+            && Ads.ValueEquals(other.Ads)
+            && InlineProducts.ValueEquals(other.InlineProducts)
+            && Videos.ValueEquals(other.Videos)
+            && Map.ValueEquals(other.Map)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Text);
+        hash.AddValue(Html);
+        hash.AddValue(Sources);
+        hash.AddValue(CitationPills);
+        hash.AddValue(Markdown);
+        hash.AddValue(Places);
+        hash.AddValue(ShoppingCards);
+        hash.AddValue(Ads);
+        hash.AddValue(InlineProducts);
+        hash.AddValue(Videos);
+        hash.AddValue(Map);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}

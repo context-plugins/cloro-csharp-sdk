@@ -1,0 +1,31 @@
+using System.Text.Json.Serialization;
+using CloroDev.Core.Models;
+
+namespace CloroDev.Models;
+
+public record PriceGoogleInlineProduct
+{
+    /// <summary>
+    /// Numeric price
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("value")]
+    public double? Value { get; init; }
+
+    /// <summary>
+    /// Currency symbol as displayed, or an ISO code when Google supplies structured price data
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("currency")]
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Visible price text verbatim
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("raw")]
+    public string? Raw { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
