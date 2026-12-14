@@ -2,7 +2,7 @@
 
 # Async — operations
 
-Accessor: `client.Async` · Source: `src/CloroDev/Api/Async.cs` · 5 operations
+Accessor: `client.Async` · Source: `src/Cloro/Api/Async.cs` · 5 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -16,11 +16,11 @@ Accessor: `client.Async` · Source: `src/CloroDev/Api/Async.cs` · 5 operations
 
 | Type | Source |
 | --- | --- |
-| `ClearQueueResponse` | `src/CloroDev/Models/ClearQueueResponse.cs` |
-| `ClearAsyncQueueError` | `src/CloroDev/Errors/ClearAsyncQueueError.cs` |
-| `AuthenticationError` | `src/CloroDev/Models/AuthenticationError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
+| `ClearQueueResponse` | `src/Cloro/Models/ClearQueueResponse.cs` |
+| `ClearAsyncQueueError` | `src/Cloro/Errors/ClearAsyncQueueError.cs` |
+| `AuthenticationError` | `src/Cloro/Models/AuthenticationError.cs` |
+| `RateLimitError` | `src/Cloro/Models/RateLimitError.cs` |
+| `InternalError` | `src/Cloro/Models/InternalError.cs` |
 
 ### CreateAsyncTask
 
@@ -33,16 +33,16 @@ Accessor: `client.Async` · Source: `src/CloroDev/Api/Async.cs` · 5 operations
 
 | Type | Source |
 | --- | --- |
-| `CreateAsyncTaskRequest` | `src/CloroDev/Requests/Async/CreateAsyncTaskRequest.cs` |
-| `BatchTaskRequest` | `src/CloroDev/Models/BatchTaskRequest.cs` |
-| `AsyncTaskCreateResponse` | `src/CloroDev/Models/AsyncTaskCreateResponse.cs` |
-| `CreateAsyncTaskError` | `src/CloroDev/Errors/CreateAsyncTaskError.cs` |
-| `ValidationError` | `src/CloroDev/Models/ValidationError.cs` |
-| `AuthenticationError` | `src/CloroDev/Models/AuthenticationError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
-| `QueueLimitError` | `src/CloroDev/Models/QueueLimitError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
+| `CreateAsyncTaskRequest` | `src/Cloro/Requests/Async/CreateAsyncTaskRequest.cs` |
+| `BatchTaskRequest` | `src/Cloro/Models/BatchTaskRequest.cs` |
+| `AsyncTaskCreateResponse` | `src/Cloro/Models/AsyncTaskCreateResponse.cs` |
+| `CreateAsyncTaskError` | `src/Cloro/Errors/CreateAsyncTaskError.cs` |
+| `ValidationError` | `src/Cloro/Models/ValidationError.cs` |
+| `AuthenticationError` | `src/Cloro/Models/AuthenticationError.cs` |
+| `ForbiddenError` | `src/Cloro/Models/ForbiddenError.cs` |
+| `IdempotencyConflictError` | `src/Cloro/Models/IdempotencyConflictError.cs` |
+| `QueueLimitError` | `src/Cloro/Models/QueueLimitError.cs` |
+| `InternalError` | `src/Cloro/Models/InternalError.cs` |
 
 ### CreateBatchAsyncTasks
 
@@ -55,14 +55,14 @@ Accessor: `client.Async` · Source: `src/CloroDev/Api/Async.cs` · 5 operations
 
 | Type | Source |
 | --- | --- |
-| `CreateBatchAsyncTasksRequest` | `src/CloroDev/Requests/Async/CreateBatchAsyncTasksRequest.cs` |
-| `BatchTaskRequest` | `src/CloroDev/Models/BatchTaskRequest.cs` |
-| `BatchTaskResponse` | `src/CloroDev/Models/BatchTaskResponse.cs` |
-| `CreateBatchAsyncTasksError` | `src/CloroDev/Errors/CreateBatchAsyncTasksError.cs` |
-| `ValidationError` | `src/CloroDev/Models/ValidationError.cs` |
-| `AuthenticationError` | `src/CloroDev/Models/AuthenticationError.cs` |
-| `QueueLimitError` | `src/CloroDev/Models/QueueLimitError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
+| `CreateBatchAsyncTasksRequest` | `src/Cloro/Requests/Async/CreateBatchAsyncTasksRequest.cs` |
+| `BatchTaskRequest` | `src/Cloro/Models/BatchTaskRequest.cs` |
+| `BatchTaskResponse` | `src/Cloro/Models/BatchTaskResponse.cs` |
+| `CreateBatchAsyncTasksError` | `src/Cloro/Errors/CreateBatchAsyncTasksError.cs` |
+| `ValidationError` | `src/Cloro/Models/ValidationError.cs` |
+| `AuthenticationError` | `src/Cloro/Models/AuthenticationError.cs` |
+| `QueueLimitError` | `src/Cloro/Models/QueueLimitError.cs` |
+| `InternalError` | `src/Cloro/Models/InternalError.cs` |
 
 ### GetAsyncStatus
 
@@ -74,11 +74,11 @@ Accessor: `client.Async` · Source: `src/CloroDev/Api/Async.cs` · 5 operations
 
 | Type | Source |
 | --- | --- |
-| `AsyncStatusResponse` | `src/CloroDev/Models/AsyncStatusResponse.cs` |
-| `GetAsyncStatusError` | `src/CloroDev/Errors/GetAsyncStatusError.cs` |
-| `AuthenticationError` | `src/CloroDev/Models/AuthenticationError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
+| `AsyncStatusResponse` | `src/Cloro/Models/AsyncStatusResponse.cs` |
+| `GetAsyncStatusError` | `src/Cloro/Errors/GetAsyncStatusError.cs` |
+| `AuthenticationError` | `src/Cloro/Models/AuthenticationError.cs` |
+| `RateLimitError` | `src/Cloro/Models/RateLimitError.cs` |
+| `InternalError` | `src/Cloro/Models/InternalError.cs` |
 
 ### GetTaskStatus
 
@@ -91,11 +91,11 @@ Accessor: `client.Async` · Source: `src/CloroDev/Api/Async.cs` · 5 operations
 
 | Type | Source |
 | --- | --- |
-| `GetTaskStatusRequest` | `src/CloroDev/Requests/Async/GetTaskStatusRequest.cs` |
-| `TaskStatusResponse` | `src/CloroDev/Models/TaskStatusResponse.cs` |
-| `GetTaskStatusError` | `src/CloroDev/Errors/GetTaskStatusError.cs` |
-| `AuthenticationError` | `src/CloroDev/Models/AuthenticationError.cs` |
-| `NotFoundError` | `src/CloroDev/Models/NotFoundError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
+| `GetTaskStatusRequest` | `src/Cloro/Requests/Async/GetTaskStatusRequest.cs` |
+| `TaskStatusResponse` | `src/Cloro/Models/TaskStatusResponse.cs` |
+| `GetTaskStatusError` | `src/Cloro/Errors/GetTaskStatusError.cs` |
+| `AuthenticationError` | `src/Cloro/Models/AuthenticationError.cs` |
+| `NotFoundError` | `src/Cloro/Models/NotFoundError.cs` |
+| `RateLimitError` | `src/Cloro/Models/RateLimitError.cs` |
+| `InternalError` | `src/Cloro/Models/InternalError.cs` |
 

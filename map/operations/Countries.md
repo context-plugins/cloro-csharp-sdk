@@ -2,7 +2,7 @@
 
 # Countries — operations
 
-Accessor: `client.Countries` · Source: `src/CloroDev/Api/Countries.cs` · 1 operation
+Accessor: `client.Countries` · Source: `src/Cloro/Api/Countries.cs` · 1 operation
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -13,16 +13,16 @@ Accessor: `client.Countries` · Source: `src/CloroDev/Api/Countries.cs` · 1 ope
 - **Query params (wire ← C#)**: `model` ← `Model`
 - **Returns**: `IReadOnlyList<string>`
 - **Error**: `ApiException<GetCountriesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAuthenticationError([NotNullWhen(true)] out AuthenticationError? value)` [400] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [401] · `TryGetNotFoundError([NotNullWhen(true)] out NotFoundError? value)` [404] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [429] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevCountriesApi([NotNullWhen(true)] out ValidationErrorCloroDevCountriesApi? value)` [400] · `TryGetAuthenticationErrorCloroDevCountriesApi([NotNullWhen(true)] out AuthenticationErrorCloroDevCountriesApi? value)` [401] · `TryGetNotFoundErrorCloroDevCountriesApi([NotNullWhen(true)] out NotFoundErrorCloroDevCountriesApi? value)` [404] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetCountriesRequest` | `src/CloroDev/Requests/Countries/GetCountriesRequest.cs` |
-| `ModelGetCountries` | `src/CloroDev/Models/Enums/ModelGetCountries.cs` |
-| `GetCountriesError` | `src/CloroDev/Errors/GetCountriesError.cs` |
-| `AuthenticationError` | `src/CloroDev/Models/AuthenticationError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `NotFoundError` | `src/CloroDev/Models/NotFoundError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `GetCountriesRequest` | `src/Cloro/Requests/Countries/GetCountriesRequest.cs` |
+| `Model` | `src/Cloro/Models/Enums/Model.cs` |
+| `GetCountriesError` | `src/Cloro/Errors/GetCountriesError.cs` |
+| `ValidationErrorCloroDevCountriesApi` | `src/Cloro/Models/ValidationErrorCloroDevCountriesApi.cs` |
+| `AuthenticationErrorCloroDevCountriesApi` | `src/Cloro/Models/AuthenticationErrorCloroDevCountriesApi.cs` |
+| `NotFoundErrorCloroDevCountriesApi` | `src/Cloro/Models/NotFoundErrorCloroDevCountriesApi.cs` |
+| `RateLimitError` | `src/Cloro/Models/RateLimitError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 

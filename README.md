@@ -1,8 +1,8 @@
-# Cloro Dev
+# Cloro
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
 
-The Cloro Dev SDK for .NET provides access to the Cloro Dev REST APIs from .NET applications.
+The Cloro SDK for .NET provides access to the Cloro REST APIs from .NET applications.
 
 > [!TIP]
 > **Looking for a specific signature, model, enum, or error type?** This SDK ships a generated,
@@ -10,7 +10,7 @@ The Cloro Dev SDK for .NET provides access to the Cloro Dev REST APIs from .NET 
 > **before** grepping or scanning the source tree; it answers most contract questions directly and,
 > when a source file is genuinely needed, names the exact one to open. Details under [SDK map](#sdk-map).
 
-Operations tagged Async from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged Countries from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged Credits from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged Monitor from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition., Operations tagged States from cloro's published OpenAPI definition (https://cloro.dev/docs/api-reference/openapi.json, re-fetched 2026-12-02 after cloro-dev/docs#248). Servers are those of the published definition.
+Operations tagged Async across 3 of this provider's published API definitions: cloro-dev-openapi.json, cloro-dev-openapi_2.json, cloro-dev-openapi.yml. Each path carries the servers of the definition it was published in.
 
 ---
 
@@ -19,7 +19,7 @@ Operations tagged Async from cloro's published OpenAPI definition (https://cloro
 Add the .NET SDK as a project reference into your solution:
 
 ```bash
-dotnet add reference <path-to-sdk>/src/CloroDev/CloroDev.csproj
+dotnet add reference <path-to-sdk>/src/Cloro/Cloro.csproj
 ```
 
 The project takes its build settings from the files around it, so reference it in place. Building from source needs the .NET 10 SDK (C# 14).
@@ -37,12 +37,12 @@ The assembly embeds its PDB, so stack traces carry SDK file and line numbers.
 ## Building from source
 
 ```bash
-dotnet pack src/CloroDev/CloroDev.csproj -c Release
+dotnet pack src/Cloro/Cloro.csproj -c Release
 ```
 
 Release packs come from CI, where `CI=true` makes the build deterministic; to reproduce that locally add `-p:ContinuousIntegrationBuild=true`.
 
-The generator never emits `Directory.Build.targets`, so a customer-owned one at the repo root is MSBuild's auto-imported customization seam. It imports after the props and the project body into every project under the root, so put SDK-only settings under `<PropertyGroup Condition="'$(MSBuildProjectName)' == 'CloroDev'">`.
+The generator never emits `Directory.Build.targets`, so a customer-owned one at the repo root is MSBuild's auto-imported customization seam. It imports after the props and the project body into every project under the root, so put SDK-only settings under `<PropertyGroup Condition="'$(MSBuildProjectName)' == 'Cloro'">`.
 
 It overrides every property the SDK reads when targets run (package metadata, `Version`, `AssemblyVersion`, compiler warnings, package references, which under central package management use `VersionOverride`). It cannot change values the SDK derives earlier: `TargetFramework(s)`, `AssemblyName` and output paths stay generator settings; turning off `GenerateDocumentationFile` also needs `<DocumentationFile />`; a `ContinuousIntegrationBuild` set there also needs `<DeterministicSourcePaths>true</DeterministicSourcePaths>`.
 
@@ -56,10 +56,10 @@ APIMatic's delivery tools do not yet preserve `Directory.Build.targets` across r
 
 ### Dependency Injection
 
-Register the client with `IServiceCollection` and resolve it from the container. Configure the client's behavior through [CloroDevClientOptions](src/CloroDev/CloroDevClientOptions.cs).
+Register the client with `IServiceCollection` and resolve it from the container. Configure the client's behavior through [CloroClientOptions](src/Cloro/CloroClientOptions.cs).
 
 ```csharp
-services.AddCloroDevClient(options =>
+services.AddCloroClient(options =>
 {
     options.BearerAuth = "YOUR_BEARER_TOKEN";
     options.Environment = ServerEnvironment.Production;
@@ -67,10 +67,10 @@ services.AddCloroDevClient(options =>
 });
 ```
 
-`AddCloroDevClient` registers the client as a singleton over its own **named** `IHttpClientFactory` client and returns that registration's `IHttpClientBuilder`. Chain any `IHttpClientBuilder` extension onto it to customize the SDK's transport — handlers, proxies, client certificates — without touching the `HttpClient` any other part of your application uses. The client keeps its handler for the process lifetime, so refresh pooled connections there if your API's DNS changes:
+`AddCloroClient` registers the client as a singleton over its own **named** `IHttpClientFactory` client and returns that registration's `IHttpClientBuilder`. Chain any `IHttpClientBuilder` extension onto it to customize the SDK's transport — handlers, proxies, client certificates — without touching the `HttpClient` any other part of your application uses. The client keeps its handler for the process lifetime, so refresh pooled connections there if your API's DNS changes:
 
 ```csharp
-services.AddCloroDevClient(options =>
+services.AddCloroClient(options =>
 {
     // TODO: configure the client options as above
 })
@@ -80,28 +80,24 @@ services.AddCloroDevClient(options =>
     });
 ```
 
-The named client has no timeout of its own: `AddCloroDevClient` sets its `HttpClient.Timeout` to `Timeout.InfiniteTimeSpan`, so `CloroDevClientOptions.Timeout` is the only one. If you do want a transport timeout, chain `.ConfigureHttpClient(client => client.Timeout = …)` onto the returned builder.
+The named client has no timeout of its own: `AddCloroClient` sets its `HttpClient.Timeout` to `Timeout.InfiniteTimeSpan`, so `CloroClientOptions.Timeout` is the only one. If you do want a transport timeout, chain `.ConfigureHttpClient(client => client.Timeout = …)` onto the returned builder.
 
 > **Note:** the SDK applies its own retry policy. If you add a resilience handler such as `AddStandardResilienceHandler()`, disable the SDK's retries with `options.Retry = RetryOptions.Disabled()` so attempts don't multiply.
 
 ### Direct Instantiation
 
-Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [CloroDevClientOptions](src/CloroDev/CloroDevClientOptions.cs).
+Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [CloroClientOptions](src/Cloro/CloroClientOptions.cs).
 
 ```csharp
 var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
-var options = new CloroDevClientOptions
-{
-    BearerAuth = "YOUR_BEARER_TOKEN",
-    Environment = ServerEnvironment.Production,
-};
-var client = new CloroDevClient(httpClient, options);
+var options = new CloroClientOptions { BearerAuth = "YOUR_BEARER_TOKEN", Environment = ServerEnvironment.Production };
+var client = new CloroClient(httpClient, options);
 ```
 
 ### First Call
 
-Whichever way you created it, call an operation on the client and await it; with dependency injection, take `CloroDevClient` as a constructor parameter. The [API reference](api-reference.md) has a sample for every operation.
+Whichever way you created it, call an operation on the client and await it; with dependency injection, take `CloroClient` as a constructor parameter. The [API reference](api-reference.md) has a sample for every operation.
 
 ```csharp
 var response = await client.Async.GetAsyncStatus();
@@ -110,10 +106,10 @@ var response = await client.Async.GetAsyncStatus();
 
 ### Credentials, tokens and 401s
 
-Every credential is an option on `CloroDevClientOptions`. A static credential can also come from a provider that is asked on every request, so a rotated secret reaches the next call without rebuilding the client:
+Every credential is an option on `CloroClientOptions`. A static credential can also come from a provider that is asked on every request, so a rotated secret reaches the next call without rebuilding the client:
 
 ```csharp
-var options = new CloroDevClientOptions { BearerAuthProvider = async ct => await vault.ReadAsync("api-token", ct) };
+var options = new CloroClientOptions { BearerAuthProvider = async ct => await vault.ReadAsync("api-token", ct) };
 ```
 
 When a server answers `401 Unauthorized`:
@@ -130,8 +126,8 @@ Any credential option left `null` is read from an environment variable when the 
 
 | Option | Environment variables |
 | --- | --- |
-| `BearerAuth` | `CLORO_DEV_BEARER_AUTH` |
-| logging | `CLORO_DEV_LOG` = `info`, `debug` or `trace` (read only when no `ILoggerFactory` is set; `AddCloroDevClient` always supplies the container's) |
+| `BearerAuth` | `CLORO_BEARER_AUTH` |
+| logging | `CLORO_LOG` = `info`, `debug` or `trace` (read only when no `ILoggerFactory` is set; `AddCloroClient` always supplies the container's) |
 
 Rules:
 
@@ -139,10 +135,10 @@ Rules:
 - A variable that is unset, empty or whitespace counts as not configured.
 - Variables are read once, when the client is constructed. Changing them afterwards has no effect on an existing client.
 
-Hosted applications that already use the .NET options pattern can bind the whole options object from `IConfiguration` instead, which picks up environment variables through the configuration provider (`CloroDev__BearerAuth`, and so on):
+Hosted applications that already use the .NET options pattern can bind the whole options object from `IConfiguration` instead, which picks up environment variables through the configuration provider (`Cloro__BearerAuth`, and so on):
 
 ```csharp
-services.AddCloroDevClient(options => configuration.GetSection("CloroDev").Bind(options));
+services.AddCloroClient(options => configuration.GetSection("Cloro").Bind(options));
 ```
 
 Both paths coexist: a slot the bound configuration leaves `null` still falls back to its environment variable.
@@ -155,16 +151,15 @@ For code examples and error responses, see [API Reference](api-reference.md).
 
 ## Enums
 
-Every enum the spec declares is a sealed class with one `public static readonly` member per value (`Code.ResourceAlreadyExists`), a JSON converter, and a `Match` that makes handling exhaustive: one `on{Member}` arm per known value, then `otherwise`, which receives the raw wire value the server sent when it is one this SDK does not declare.
+Every enum the spec declares is a sealed class with one `public static readonly` member per value (`Code.InsufficientCredits`), a JSON converter, and a `Match` that makes handling exhaustive: one `on{Member}` arm per known value, then `otherwise`, which receives the raw wire value the server sent when it is one this SDK does not declare.
 
 ```csharp
-var label =
-    received.Match(onResourceAlreadyExists: () => "ResourceAlreadyExists", otherwise: raw => $"undeclared ({raw})");
+var label = received.Match(onInsufficientCredits: () => "InsufficientCredits", otherwise: raw => $"undeclared ({raw})");
 ```
 
-Prefer named arguments as above. The arms are positional, in the order the spec lists its values, and a regenerated SDK that adds or moves a value changes the `Match` signature: a positional call site compiled against the old shape either stops compiling or, if the assembly is not rebuilt, throws `MissingMethodException` at the first call, and a reordered value can rebind a positional argument to a different member without any diagnostic. Treat an added or moved enum value as a breaking change of that enum. Code that must survive regeneration untouched compares instead of matching: `received == Code.ResourceAlreadyExists` or `received.Is(rawValue)` against a raw wire value; neither reopens construction.
+Prefer named arguments as above. The arms are positional, in the order the spec lists its values, and a regenerated SDK that adds or moves a value changes the `Match` signature: a positional call site compiled against the old shape either stops compiling or, if the assembly is not rebuilt, throws `MissingMethodException` at the first call, and a reordered value can rebind a positional argument to a different member without any diagnostic. Treat an added or moved enum value as a breaking change of that enum. Code that must survive regeneration untouched compares instead of matching: `received == Code.InsufficientCredits` or `received.Is(rawValue)` against a raw wire value; neither reopens construction.
 
-A value the SDK does not declare still round-trips: `IsKnownValue()` tells you whether it is one of the generated members, and sending the instance back echoes the server's own casing. You cannot construct an undeclared value yourself — there is no public factory — so a typo cannot compile; resolve a raw value with `Code.TryGetKnownValue("RESOURCE_ALREADY_EXISTS", out var known)`.
+A value the SDK does not declare still round-trips: `IsKnownValue()` tells you whether it is one of the generated members, and sending the instance back echoes the server's own casing. You cannot construct an undeclared value yourself — there is no public factory — so a typo cannot compile; resolve a raw value with `Code.TryGetKnownValue("INSUFFICIENT_CREDITS", out var known)`.
 
 A spec value whose name would collide with the enum's own name, with a member every enum inherits or generates (such as `Value`, `Match` or `IsKnownValue`), or with a member of `object` takes a `Member` suffix — a value `value` becomes `ValueMember` — and the other members keep their plain names.
 
@@ -191,12 +186,12 @@ The map and the [API Reference](api-reference.md) answer different questions, an
 
 | Use | For |
 | --- | --- |
-| **[`sdk-map.md`](sdk-map.md) + [`map/`](map/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **18 operations**), its exact signature and request record, the shape and JSON wire names of the models it takes and returns, which error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
+| **[`sdk-map.md`](sdk-map.md) + [`map/`](map/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **19 operations**), its exact signature and request record, the shape and JSON wire names of the models it takes and returns, which error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
 | **[`api-reference.md`](api-reference.md)** | Usage guidance for a single operation once you know which one you want — a runnable code sample, a link to its request record, and the error responses it can return. |
 
 ## Retries and Timeouts
 
-The SDK retries a failed request itself, with backoff, and bounds every attempt with a timeout. Both are set on `CloroDevClientOptions`:
+The SDK retries a failed request itself, with backoff, and bounds every attempt with a timeout. Both are set on `CloroClientOptions`:
 
 | Option | Default | Meaning |
 | --- | --- | --- |
@@ -210,7 +205,7 @@ The SDK retries a failed request itself, with backoff, and bounds every attempt 
 | `Retry.IdempotentMethods` | `GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS` | The methods that are safe to repeat |
 
 ```csharp
-var options = new CloroDevClientOptions
+var options = new CloroClientOptions
 {
     Timeout = TimeSpan.FromSeconds(30),
     Retry = new RetryOptions { MaxRetries = 5, Delay = TimeSpan.FromSeconds(2) },
@@ -235,7 +230,7 @@ Timeouts:
 - A file download and a Server-Sent Events stream are handed to you while they arrive, so for them the clock stops when the response headers arrive; an error response is still received in full. After that, `StreamReadTimeout` bounds the wait for each event of a stream, and cancelling your `CancellationToken` ends the stream and releases its connection. A download's stream is yours to read, and no timeout applies to it: dispose the `BinaryContent` to abandon a read that hangs.
 - Getting a credential (an OAuth2 token request, a credential provider) and your hooks run outside that window. They are not timed, so a slow provider or hook is never reported as a timeout. Pass a `CancellationToken` to the call if one of them can hang.
 - `Timeout.InfiniteTimeSpan` removes the limit, for `Timeout` and for `StreamReadTimeout`. Zero or a negative value throws `ArgumentOutOfRangeException` when the client is constructed.
-- The `HttpClient.Timeout` of a client you construct yourself still applies and cuts an attempt short when it is the shorter of the two, so set it to `Timeout.InfiniteTimeSpan` as the Quick Start does; `AddCloroDevClient` does that for its own client. When it does elapse, it is reported as `SdkTimeoutException` and the attempt is retried like any other timeout.
+- The `HttpClient.Timeout` of a client you construct yourself still applies and cuts an attempt short when it is the shorter of the two, so set it to `Timeout.InfiniteTimeSpan` as the Quick Start does; `AddCloroClient` does that for its own client. When it does elapse, it is reported as `SdkTimeoutException` and the attempt is retried like any other timeout.
 - A timeout set on the handler, such as `SocketsHttpHandler.ConnectTimeout`, is reported as `SdkConnectionException` and retried like any other network failure when `HttpClient.Timeout` is infinite. Under a finite `HttpClient.Timeout` the runtime does not tell the two apart, so it is reported as `SdkTimeoutException` naming `HttpClient.Timeout`.
 
 ### Per-request options
@@ -244,14 +239,14 @@ Every operation takes an optional `RequestOptions`, after its request record whe
 
 | Property | Effect on the call |
 | --- | --- |
-| `Timeout` | Replaces `CloroDevClientOptions.Timeout` for each attempt |
+| `Timeout` | Replaces `CloroClientOptions.Timeout` for each attempt |
 | `MaxRetries` | Replaces `Retry.MaxRetries` |
 | `Headers` | Adds or replaces request headers; a `null` value removes a header |
 | `LogLevel` | Sets the level of the SDK's log lines for this call, in place of the client's header and body switches: a higher level suppresses lines, `Debug` adds the headers and `Trace` adds the request body, even when the client's `Logging` options leave them off |
 | `Hooks` | Hooks that run after the client-wide ones |
 
 ```csharp
-using CloroDev.Core;
+using Cloro.Core;
 
 var requestOptions = new RequestOptions { Timeout = TimeSpan.FromSeconds(10), MaxRetries = 0 };
 ```
@@ -281,8 +276,8 @@ HTTP GET … retrying in 00:00:01.2140000 (retry 1/3): 503 ServiceUnavailable
 Operations throw when the server answers with an error status. `TError` is the operation's error type from the spec — `RawError` (the status code plus the raw body) when the spec declares none.
 
 ```csharp
-using CloroDev.Core.Exceptions;   // the exception family
-using CloroDev.Errors;            // generated error types such as ClearAsyncQueueError
+using Cloro.Core.Exceptions;   // the exception family
+using Cloro.Errors;            // generated error types such as ClearAsyncQueueError
 
 try
 {
@@ -320,22 +315,22 @@ Catch from specific to general: `ApiException` means the server answered, `SdkCo
 ## Best Practices
 
 > [!TIP]
-> Use a **single `CloroDevClient` instance** for the lifetime of your application and
+> Use a **single `CloroClient` instance** for the lifetime of your application and
 > reuse it across all requests. Creating a new instance per request might exhaust the
 > connection pool.
 
 > [!TIP]
-> Let the SDK own timeouts. `CloroDevClientOptions.Timeout` bounds **each attempt** (default 100 s),
+> Let the SDK own timeouts. `CloroClientOptions.Timeout` bounds **each attempt** (default 100 s),
 > and a timed-out attempt is retried under the retry policy before it surfaces as
 > `SdkTimeoutException`. When you construct the `HttpClient` yourself, set its `Timeout` to
 > `Timeout.InfiniteTimeSpan` (or comfortably above the SDK's) so the transport does not race the
-> SDK; `AddCloroDevClient` does that for its own client. See
+> SDK; `AddCloroClient` does that for its own client. See
 > [Retries and Timeouts](#retries-and-timeouts).
 
 > [!TIP]
-> The SDK reads time only through `CloroDevClientOptions.TimeProvider` (default
+> The SDK reads time only through `CloroClientOptions.TimeProvider` (default
 > `TimeProvider.System`): retry backoff, `Retry-After`, the SSE idle timeout, OAuth2 token
-> expiry and the logged request durations all follow it. Under `AddCloroDevClient` a
+> expiry and the logged request durations all follow it. Under `AddCloroClient` a
 > `TimeProvider` registered in the container is picked up automatically, and setting the
 > option explicitly wins. To fake time in your own tests use a provider that implements
 > timers, such as `FakeTimeProvider` from `Microsoft.Extensions.TimeProvider.Testing`, so

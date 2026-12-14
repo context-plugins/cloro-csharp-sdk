@@ -2,7 +2,7 @@
 
 # MonitorApi — operations
 
-Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 operations
+Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -13,22 +13,22 @@ Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 
   - required: `Body`
 - **Returns**: `GoogleProductResponse`
 - **Error**: `ApiException<GetGoogleProductError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetValidationError([NotNullWhen(true)] out ValidationError? value)` [404, 410] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetNotFoundError([NotNullWhen(true)] out NotFoundError? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetNotFoundError([NotNullWhen(true)] out NotFoundError? value)` [404, 410] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetExternalServiceError([NotNullWhen(true)] out ExternalServiceError? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetGoogleProductRequest` | `src/CloroDev/Requests/MonitorApi/GetGoogleProductRequest.cs` |
-| `GoogleProductRequest` | `src/CloroDev/Models/GoogleProductRequest.cs` |
-| `GoogleProductResponse` | `src/CloroDev/Models/GoogleProductResponse.cs` |
-| `GetGoogleProductError` | `src/CloroDev/Errors/GetGoogleProductError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ValidationError` | `src/CloroDev/Models/ValidationError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
-| `NotFoundError` | `src/CloroDev/Models/NotFoundError.cs` |
+| `GetGoogleProductRequest` | `src/Cloro/Requests/MonitorApi/GetGoogleProductRequest.cs` |
+| `GoogleProductRequest` | `src/Cloro/Models/GoogleProductRequest.cs` |
+| `GoogleProductResponse` | `src/Cloro/Models/GoogleProductResponse.cs` |
+| `GetGoogleProductError` | `src/Cloro/Errors/GetGoogleProductError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `NotFoundError` | `src/Cloro/Models/NotFoundError.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
+| `ExternalServiceError` | `src/Cloro/Models/ExternalServiceError.cs` |
 
 ### MonitorAiMode
 
@@ -37,42 +37,20 @@ Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 
   - required: `Body`
 - **Returns**: `AiModeMonitorResponse`
 - **Error**: `ApiException<MonitorAiModeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorAiModeRequest` | `src/CloroDev/Requests/MonitorApi/MonitorAiModeRequest.cs` |
-| `V1MonitorAimodeRequest` | `src/CloroDev/Models/V1MonitorAimodeRequest.cs` |
-| `AiModeMonitorResponse` | `src/CloroDev/Models/AiModeMonitorResponse.cs` |
-| `MonitorAiModeError` | `src/CloroDev/Errors/MonitorAiModeError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
-
-### MonitorBing
-
-- **Auth**: `options.BearerAuth`
-- **Signature**: `MonitorBing(MonitorBingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-  - required: `Body`
-- **Returns**: `BingMonitorResponse`
-- **Error**: `ApiException<MonitorBingError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
-
-| Type | Source |
-| --- | --- |
-| `MonitorBingRequest` | `src/CloroDev/Requests/MonitorApi/MonitorBingRequest.cs` |
-| `BingMonitorRequest` | `src/CloroDev/Models/BingMonitorRequest.cs` |
-| `BingMonitorResponse` | `src/CloroDev/Models/BingMonitorResponse.cs` |
-| `MonitorBingError` | `src/CloroDev/Errors/MonitorBingError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `MonitorAiModeRequest` | `src/Cloro/Requests/MonitorApi/MonitorAiModeRequest.cs` |
+| `AiModeMonitorRequestMonitorAiModeAnyOf` | `src/Cloro/Models/AnyOf/AiModeMonitorRequestMonitorAiModeAnyOf.cs` |
+| `AiModeMonitorResponse` | `src/Cloro/Models/AiModeMonitorResponse.cs` |
+| `MonitorAiModeError` | `src/Cloro/Errors/MonitorAiModeError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 
 ### MonitorBingAiMode
 
@@ -81,20 +59,20 @@ Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 
   - required: `Body`
 - **Returns**: `BingAiModeMonitorResponse`
 - **Error**: `ApiException<MonitorBingAiModeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorBingAiModeRequest` | `src/CloroDev/Requests/MonitorApi/MonitorBingAiModeRequest.cs` |
-| `BingAiModeMonitorRequest` | `src/CloroDev/Models/BingAiModeMonitorRequest.cs` |
-| `BingAiModeMonitorResponse` | `src/CloroDev/Models/BingAiModeMonitorResponse.cs` |
-| `MonitorBingAiModeError` | `src/CloroDev/Errors/MonitorBingAiModeError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `MonitorBingAiModeRequest` | `src/Cloro/Requests/MonitorApi/MonitorBingAiModeRequest.cs` |
+| `BingAiModeMonitorRequest` | `src/Cloro/Models/BingAiModeMonitorRequest.cs` |
+| `BingAiModeMonitorResponse` | `src/Cloro/Models/BingAiModeMonitorResponse.cs` |
+| `MonitorBingAiModeError` | `src/Cloro/Errors/MonitorBingAiModeError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 
 ### MonitorChatgpt
 
@@ -103,20 +81,42 @@ Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 
   - required: `Body`
 - **Returns**: `ChatGptMonitorResponse`
 - **Error**: `ApiException<MonitorChatgptError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorChatgptRequest` | `src/CloroDev/Requests/MonitorApi/MonitorChatgptRequest.cs` |
-| `ChatGptMonitorRequest` | `src/CloroDev/Models/ChatGptMonitorRequest.cs` |
-| `ChatGptMonitorResponse` | `src/CloroDev/Models/ChatGptMonitorResponse.cs` |
-| `MonitorChatgptError` | `src/CloroDev/Errors/MonitorChatgptError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `MonitorChatgptRequest` | `src/Cloro/Requests/MonitorApi/MonitorChatgptRequest.cs` |
+| `ChatGptMonitorRequest` | `src/Cloro/Models/ChatGptMonitorRequest.cs` |
+| `ChatGptMonitorResponse` | `src/Cloro/Models/ChatGptMonitorResponse.cs` |
+| `MonitorChatgptError` | `src/Cloro/Errors/MonitorChatgptError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
+
+### MonitorCopilot
+
+- **Auth**: `options.BearerAuth`
+- **Signature**: `MonitorCopilot(MonitorCopilotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Body`
+- **Returns**: `CopilotMonitorResponse`
+- **Error**: `ApiException<MonitorCopilotError>` — **Case A (typed)**
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `MonitorCopilotRequest` | `src/Cloro/Requests/MonitorApi/MonitorCopilotRequest.cs` |
+| `CopilotMonitorRequest` | `src/Cloro/Models/CopilotMonitorRequest.cs` |
+| `CopilotMonitorResponse` | `src/Cloro/Models/CopilotMonitorResponse.cs` |
+| `MonitorCopilotError` | `src/Cloro/Errors/MonitorCopilotError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 
 ### MonitorGemini
 
@@ -125,20 +125,20 @@ Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 
   - required: `Body`
 - **Returns**: `GeminiMonitorResponse`
 - **Error**: `ApiException<MonitorGeminiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorGeminiRequest` | `src/CloroDev/Requests/MonitorApi/MonitorGeminiRequest.cs` |
-| `GeminiMonitorRequest` | `src/CloroDev/Models/GeminiMonitorRequest.cs` |
-| `GeminiMonitorResponse` | `src/CloroDev/Models/GeminiMonitorResponse.cs` |
-| `MonitorGeminiError` | `src/CloroDev/Errors/MonitorGeminiError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `MonitorGeminiRequest` | `src/Cloro/Requests/MonitorApi/MonitorGeminiRequest.cs` |
+| `GeminiMonitorRequest` | `src/Cloro/Models/GeminiMonitorRequest.cs` |
+| `GeminiMonitorResponse` | `src/Cloro/Models/GeminiMonitorResponse.cs` |
+| `MonitorGeminiError` | `src/Cloro/Errors/MonitorGeminiError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 
 ### MonitorGoogle
 
@@ -147,20 +147,20 @@ Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 
   - required: `Body`
 - **Returns**: `GoogleMonitorResponse`
 - **Error**: `ApiException<MonitorGoogleError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorGoogleRequest` | `src/CloroDev/Requests/MonitorApi/MonitorGoogleRequest.cs` |
-| `V1MonitorGoogleRequest` | `src/CloroDev/Models/V1MonitorGoogleRequest.cs` |
-| `GoogleMonitorResponse` | `src/CloroDev/Models/GoogleMonitorResponse.cs` |
-| `MonitorGoogleError` | `src/CloroDev/Errors/MonitorGoogleError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `MonitorGoogleRequest` | `src/Cloro/Requests/MonitorApi/MonitorGoogleRequest.cs` |
+| `GoogleMonitorRequestMonitorGoogleAnyOf` | `src/Cloro/Models/AnyOf/GoogleMonitorRequestMonitorGoogleAnyOf.cs` |
+| `GoogleMonitorResponse` | `src/Cloro/Models/GoogleMonitorResponse.cs` |
+| `MonitorGoogleError` | `src/Cloro/Errors/MonitorGoogleError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 
 ### MonitorGoogleNews
 
@@ -169,62 +169,83 @@ Accessor: `client.MonitorApi` · Source: `src/CloroDev/Api/MonitorApi.cs` · 10 
   - required: `Body`
 - **Returns**: `GoogleNewsMonitorResponse`
 - **Error**: `ApiException<MonitorGoogleNewsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorGoogleNewsRequest` | `src/CloroDev/Requests/MonitorApi/MonitorGoogleNewsRequest.cs` |
-| `V1MonitorGoogleNewsRequest` | `src/CloroDev/Models/V1MonitorGoogleNewsRequest.cs` |
-| `GoogleNewsMonitorResponse` | `src/CloroDev/Models/GoogleNewsMonitorResponse.cs` |
-| `MonitorGoogleNewsError` | `src/CloroDev/Errors/MonitorGoogleNewsError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `MonitorGoogleNewsRequest` | `src/Cloro/Requests/MonitorApi/MonitorGoogleNewsRequest.cs` |
+| `GoogleNewsMonitorRequestMonitorGoogleNewsAnyOf` | `src/Cloro/Models/AnyOf/GoogleNewsMonitorRequestMonitorGoogleNewsAnyOf.cs` |
+| `GoogleNewsMonitorResponse` | `src/Cloro/Models/GoogleNewsMonitorResponse.cs` |
+| `MonitorGoogleNewsError` | `src/Cloro/Errors/MonitorGoogleNewsError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 
-### MonitorMetaAi
+### MonitorGrok
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `MonitorMetaAi(MonitorMetaAiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+- **Signature**: `MonitorGrok(MonitorGrokRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
-- **Returns**: `MetaAiMonitorResponse`
-- **Error**: `ApiException<MonitorMetaAiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Returns**: `GrokMonitorResponse`
+- **Error**: `ApiException<MonitorGrokError>` — **Case A (typed)**
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorMetaAiRequest` | `src/CloroDev/Requests/MonitorApi/MonitorMetaAiRequest.cs` |
-| `MetaAiMonitorRequest` | `src/CloroDev/Models/MetaAiMonitorRequest.cs` |
-| `MetaAiMonitorResponse` | `src/CloroDev/Models/MetaAiMonitorResponse.cs` |
-| `MonitorMetaAiError` | `src/CloroDev/Errors/MonitorMetaAiError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `ConcurrentLimitError` | `src/CloroDev/Models/ConcurrentLimitError.cs` |
-| `CanceledError` | `src/CloroDev/Models/CanceledError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `MonitorGrokRequest` | `src/Cloro/Requests/MonitorApi/MonitorGrokRequest.cs` |
+| `GrokMonitorRequest` | `src/Cloro/Models/GrokMonitorRequest.cs` |
+| `GrokMonitorResponse` | `src/Cloro/Models/GrokMonitorResponse.cs` |
+| `MonitorGrokError` | `src/Cloro/Errors/MonitorGrokError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
+
+### MonitorPerplexity
+
+- **Auth**: `options.BearerAuth`
+- **Signature**: `MonitorPerplexity(MonitorPerplexityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Body`
+- **Returns**: `PerplexityMonitorResponse`
+- **Error**: `ApiException<MonitorPerplexityError>` — **Case A (typed)**
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `MonitorPerplexityRequest` | `src/Cloro/Requests/MonitorApi/MonitorPerplexityRequest.cs` |
+| `PerplexityMonitorRequest` | `src/Cloro/Models/PerplexityMonitorRequest.cs` |
+| `PerplexityMonitorResponse` | `src/Cloro/Models/PerplexityMonitorResponse.cs` |
+| `MonitorPerplexityError` | `src/Cloro/Errors/MonitorPerplexityError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `ForbiddenErrorCloroDevMonitorApi` | `src/Cloro/Models/ForbiddenErrorCloroDevMonitorApi.cs` |
+| `ConcurrentLimitError` | `src/Cloro/Models/ConcurrentLimitError.cs` |
+| `CanceledError` | `src/Cloro/Models/CanceledError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 
 ### ResolveGoogleGoto
 
 - **Auth**: `options.BearerAuth`
 - **Signature**: `ResolveGoogleGoto(ResolveGoogleGotoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
-- **Returns**: `Webhook`
+- **Returns**: `GoogleGotoResponse`
 - **Error**: `ApiException<ResolveGoogleGotoError>` — **Case A (typed)**
-- **Error accessors**: `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [400] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [401] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [403] · `TryGetRateLimitError1([NotNullWhen(true)] out RateLimitError1? value)` [429] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetNotFoundError([NotNullWhen(true)] out NotFoundError? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetRateLimitErrorCloroDevMonitorApi([NotNullWhen(true)] out RateLimitErrorCloroDevMonitorApi? value)` [429] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetExternalServiceError([NotNullWhen(true)] out ExternalServiceError? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `ResolveGoogleGotoRequest` | `src/CloroDev/Requests/MonitorApi/ResolveGoogleGotoRequest.cs` |
-| `V1MonitorGoogleGotoRequest` | `src/CloroDev/Models/V1MonitorGoogleGotoRequest.cs` |
-| `Webhook` | `src/CloroDev/Models/Webhook.cs` |
-| `ResolveGoogleGotoError` | `src/CloroDev/Errors/ResolveGoogleGotoError.cs` |
-| `RateLimitError` | `src/CloroDev/Models/RateLimitError.cs` |
-| `ForbiddenError` | `src/CloroDev/Models/ForbiddenError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `RateLimitError1` | `src/CloroDev/Models/RateLimitError1.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
-| `NotFoundError` | `src/CloroDev/Models/NotFoundError.cs` |
+| `ResolveGoogleGotoRequest` | `src/Cloro/Requests/MonitorApi/ResolveGoogleGotoRequest.cs` |
+| `GoogleGotoRequest` | `src/Cloro/Models/GoogleGotoRequest.cs` |
+| `GoogleGotoResponse` | `src/Cloro/Models/GoogleGotoResponse.cs` |
+| `ResolveGoogleGotoError` | `src/Cloro/Errors/ResolveGoogleGotoError.cs` |
+| `ValidationErrorCloroDevMonitorApi` | `src/Cloro/Models/ValidationErrorCloroDevMonitorApi.cs` |
+| `AuthenticationErrorCloroDevMonitorApi` | `src/Cloro/Models/AuthenticationErrorCloroDevMonitorApi.cs` |
+| `RateLimitErrorCloroDevMonitorApi` | `src/Cloro/Models/RateLimitErrorCloroDevMonitorApi.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
+| `ExternalServiceError` | `src/Cloro/Models/ExternalServiceError.cs` |
 

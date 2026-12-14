@@ -2,7 +2,7 @@
 
 # StatesApi — operations
 
-Accessor: `client.StatesApi` · Source: `src/CloroDev/Api/StatesApi.cs` · 1 operation
+Accessor: `client.StatesApi` · Source: `src/Cloro/Api/StatesApi.cs` · 1 operation
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -14,15 +14,15 @@ Accessor: `client.StatesApi` · Source: `src/CloroDev/Api/StatesApi.cs` · 1 ope
 - **Query params (wire ← C#)**: `country` ← `Country`
 - **Returns**: `IReadOnlyList<V1StatesResponse>`
 - **Error**: `ApiException<GetStatesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetValidationError([NotNullWhen(true)] out ValidationError? value)` [400] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [401] · `TryGetAuthenticationError([NotNullWhen(true)] out AuthenticationError? value)` [429] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetValidationErrorCloroDevCountriesApi([NotNullWhen(true)] out ValidationErrorCloroDevCountriesApi? value)` [400] · `TryGetAuthenticationErrorCloroDevCountriesApi([NotNullWhen(true)] out AuthenticationErrorCloroDevCountriesApi? value)` [401] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetStatesRequest` | `src/CloroDev/Requests/StatesApi/GetStatesRequest.cs` |
-| `V1StatesResponse` | `src/CloroDev/Models/V1StatesResponse.cs` |
-| `GetStatesError` | `src/CloroDev/Errors/GetStatesError.cs` |
-| `ValidationError` | `src/CloroDev/Models/ValidationError.cs` |
-| `InternalError` | `src/CloroDev/Models/InternalError.cs` |
-| `AuthenticationError` | `src/CloroDev/Models/AuthenticationError.cs` |
-| `IdempotencyConflictError` | `src/CloroDev/Models/IdempotencyConflictError.cs` |
+| `GetStatesRequest` | `src/Cloro/Requests/StatesApi/GetStatesRequest.cs` |
+| `V1StatesResponse` | `src/Cloro/Models/V1StatesResponse.cs` |
+| `GetStatesError` | `src/Cloro/Errors/GetStatesError.cs` |
+| `ValidationErrorCloroDevCountriesApi` | `src/Cloro/Models/ValidationErrorCloroDevCountriesApi.cs` |
+| `AuthenticationErrorCloroDevCountriesApi` | `src/Cloro/Models/AuthenticationErrorCloroDevCountriesApi.cs` |
+| `RateLimitError` | `src/Cloro/Models/RateLimitError.cs` |
+| `InternalErrorCloroDevCountriesApi` | `src/Cloro/Models/InternalErrorCloroDevCountriesApi.cs` |
 

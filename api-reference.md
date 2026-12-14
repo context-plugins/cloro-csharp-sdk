@@ -4,11 +4,11 @@ Every operation below is shown in its throwing form. On an error status it throw
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
-> Source: [CloroDevClient](src/CloroDev/CloroDevClient.cs)
+> Source: [CloroClient](src/Cloro/CloroClient.cs)
 
 ## Async
 
-> Source: [Async](src/CloroDev/Api/Async.cs)
+> Source: [Async](src/Cloro/Api/Async.cs)
 
 <details>
 <summary><code>Task&lt;ClearQueueResponse&gt; ClearAsyncQueue(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -54,9 +54,9 @@ catch (ApiException<ClearAsyncQueueError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ClearQueueResponse](src/CloroDev/Models/ClearQueueResponse.cs)</code>
+**OnSuccess**: <code>[ClearQueueResponse](src/Cloro/Models/ClearQueueResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[ClearAsyncQueueError](src/CloroDev/Errors/ClearAsyncQueueError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[ClearAsyncQueueError](src/Cloro/Errors/ClearAsyncQueueError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -98,7 +98,7 @@ try
             Payload = new Dictionary<string, JsonElement>(),
             Priority = 5,
             IdempotencyKey = "your-custom-identifier-123",
-            Webhook = new WebhookBatchTaskRequest { Url = "https://your-app.com/webhook-handler" },
+            Webhook = new Webhook { Url = "https://your-app.com/webhook-handler" },
         },
     });
     // TODO: Handle 'response' of type AsyncTaskCreateResponse
@@ -120,7 +120,7 @@ catch (ApiException<CreateAsyncTaskError> ex)
 <dl>
 <dd>
 
-<code>[CreateAsyncTaskRequest](src/CloroDev/Requests/Async/CreateAsyncTaskRequest.cs)</code>
+<code>[CreateAsyncTaskRequest](src/Cloro/Requests/Async/CreateAsyncTaskRequest.cs)</code>
 
 </dd>
 </dl>
@@ -130,9 +130,9 @@ catch (ApiException<CreateAsyncTaskError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AsyncTaskCreateResponse](src/CloroDev/Models/AsyncTaskCreateResponse.cs)</code>
+**OnSuccess**: <code>[AsyncTaskCreateResponse](src/Cloro/Models/AsyncTaskCreateResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[CreateAsyncTaskError](src/CloroDev/Errors/CreateAsyncTaskError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[CreateAsyncTaskError](src/Cloro/Errors/CreateAsyncTaskError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -175,14 +175,14 @@ try
                 Payload = new Dictionary<string, JsonElement>(),
                 Priority = 5,
                 IdempotencyKey = "batch-chatgpt-001",
-                Webhook = new WebhookBatchTaskRequest { Url = "https://your-app.com/webhook-handler" },
+                Webhook = new Webhook { Url = "https://your-app.com/webhook-handler" },
             },
             new BatchTaskRequest
             {
-                TaskType = TaskType.Aimode,
+                TaskType = TaskType.Perplexity,
                 Payload = new Dictionary<string, JsonElement>(),
                 Priority = 3,
-                IdempotencyKey = "batch-aimode-001",
+                IdempotencyKey = "batch-perplexity-001",
             },
         ],
     });
@@ -205,7 +205,7 @@ catch (ApiException<CreateBatchAsyncTasksError> ex)
 <dl>
 <dd>
 
-<code>[CreateBatchAsyncTasksRequest](src/CloroDev/Requests/Async/CreateBatchAsyncTasksRequest.cs)</code>
+<code>[CreateBatchAsyncTasksRequest](src/Cloro/Requests/Async/CreateBatchAsyncTasksRequest.cs)</code>
 
 </dd>
 </dl>
@@ -215,9 +215,9 @@ catch (ApiException<CreateBatchAsyncTasksError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BatchTaskResponse](src/CloroDev/Models/BatchTaskResponse.cs)</code>
+**OnSuccess**: <code>[BatchTaskResponse](src/Cloro/Models/BatchTaskResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[CreateBatchAsyncTasksError](src/CloroDev/Errors/CreateBatchAsyncTasksError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[CreateBatchAsyncTasksError](src/Cloro/Errors/CreateBatchAsyncTasksError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -271,9 +271,9 @@ catch (ApiException<GetAsyncStatusError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AsyncStatusResponse](src/CloroDev/Models/AsyncStatusResponse.cs)</code>
+**OnSuccess**: <code>[AsyncStatusResponse](src/Cloro/Models/AsyncStatusResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[GetAsyncStatusError](src/CloroDev/Errors/GetAsyncStatusError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetAsyncStatusError](src/Cloro/Errors/GetAsyncStatusError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -330,7 +330,7 @@ catch (ApiException<GetTaskStatusError> ex)
 <dl>
 <dd>
 
-<code>[GetTaskStatusRequest](src/CloroDev/Requests/Async/GetTaskStatusRequest.cs)</code>
+<code>[GetTaskStatusRequest](src/Cloro/Requests/Async/GetTaskStatusRequest.cs)</code>
 
 </dd>
 </dl>
@@ -340,9 +340,9 @@ catch (ApiException<GetTaskStatusError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TaskStatusResponse](src/CloroDev/Models/TaskStatusResponse.cs)</code>
+**OnSuccess**: <code>[TaskStatusResponse](src/Cloro/Models/TaskStatusResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[GetTaskStatusError](src/CloroDev/Errors/GetTaskStatusError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetTaskStatusError](src/Cloro/Errors/GetTaskStatusError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -354,7 +354,7 @@ catch (ApiException<GetTaskStatusError> ex)
 
 ## Countries
 
-> Source: [Countries](src/CloroDev/Api/Countries.cs)
+> Source: [Countries](src/Cloro/Api/Countries.cs)
 
 <details>
 <summary><code>Task&lt;IReadOnlyList&lt;string&gt;&gt; GetCountries(GetCountriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -380,14 +380,14 @@ Returns a list of all supported ISO 3166-1 alpha-2 country codes. Can be filtere
 ```csharp
 try
 {
-    var response = await client.Countries.GetCountries(new GetCountriesRequest());
+    var response = await client.Countries.GetCountries(new GetCountriesRequest { Model = Model.Chatgpt });
     // TODO: Handle 'response' of type IReadOnlyList<string>
 }
 catch (ApiException<GetCountriesError> ex)
 {
-    if (ex.Error.TryGetAuthenticationError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevCountriesApi(out var error))
     {
-        // TODO: Handle 'error' of type AuthenticationError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevCountriesApi
     }
 }
 ```
@@ -400,7 +400,7 @@ catch (ApiException<GetCountriesError> ex)
 <dl>
 <dd>
 
-<code>[GetCountriesRequest](src/CloroDev/Requests/Countries/GetCountriesRequest.cs)</code>
+<code>[GetCountriesRequest](src/Cloro/Requests/Countries/GetCountriesRequest.cs)</code>
 
 </dd>
 </dl>
@@ -412,7 +412,7 @@ catch (ApiException<GetCountriesError> ex)
 
 **OnSuccess**: <code>IReadOnlyList&lt;string&gt;</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[GetCountriesError](src/CloroDev/Errors/GetCountriesError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetCountriesError](src/Cloro/Errors/GetCountriesError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -422,9 +422,9 @@ catch (ApiException<GetCountriesError> ex)
 
 </details>
 
-## CreditsApi
+## Credits
 
-> Source: [CreditsApi](src/CloroDev/Api/CreditsApi.cs)
+> Source: [Credits](src/Cloro/Api/Credits.cs)
 
 <details>
 <summary><code>Task&lt;CreditsResponse&gt; GetCredits(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -450,14 +450,14 @@ Read your organization's current credit balance and billing cycle. Lets you obse
 ```csharp
 try
 {
-    var response = await client.CreditsApi.GetCredits();
+    var response = await client.Credits.GetCredits();
     // TODO: Handle 'response' of type CreditsResponse
 }
 catch (ApiException<GetCreditsError> ex)
 {
-    if (ex.Error.TryGetInternalError(out var error))
+    if (ex.Error.TryGetAuthenticationErrorCloroDevCreditsApi(out var error))
     {
-        // TODO: Handle 'error' of type InternalError
+        // TODO: Handle 'error' of type AuthenticationErrorCloroDevCreditsApi
     }
 }
 ```
@@ -470,9 +470,9 @@ catch (ApiException<GetCreditsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CreditsResponse](src/CloroDev/Models/CreditsResponse.cs)</code>
+**OnSuccess**: <code>[CreditsResponse](src/Cloro/Models/CreditsResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[GetCreditsError](src/CloroDev/Errors/GetCreditsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetCreditsError](src/Cloro/Errors/GetCreditsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -484,7 +484,7 @@ catch (ApiException<GetCreditsError> ex)
 
 ## MonitorApi
 
-> Source: [MonitorApi](src/CloroDev/Api/MonitorApi.cs)
+> Source: [MonitorApi](src/Cloro/Api/MonitorApi.cs)
 
 <details>
 <summary><code>Task&lt;GoogleProductResponse&gt; GetGoogleProduct(GetGoogleProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -497,7 +497,7 @@ catch (ApiException<GetCreditsError> ex)
 <dl>
 <dd>
 
-Return the product panel that a Google Search or Google AI Mode product opens: merchant offers, description, specifications, reviews, images and related products. Send the `productResultToken` from a Google Search `result.shoppingCards` card or `result.aioverview.inlineProducts` entry, or from a Google AI Mode `result.shoppingCards` or `result.inlineProducts` entry.
+Return the product panel that a Google Search shopping card or a Google AI Mode product opens: merchant offers, description, specifications, reviews, images and related products. Send the `productResultToken` from a Google Search `result.shoppingCards` card, or from a Google AI Mode `result.shoppingCards` or `result.inlineProducts` entry.
 
 Costs 1 credit, plus the 2-credit sync surcharge, and only when the request succeeds. A token expires five minutes after the scrape that issued it. If you send the request async, set a high `priority`, so that the token does not expire in the queue.
 
@@ -520,9 +520,9 @@ try
 }
 catch (ApiException<GetGoogleProductError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -535,7 +535,7 @@ catch (ApiException<GetGoogleProductError> ex)
 <dl>
 <dd>
 
-<code>[GetGoogleProductRequest](src/CloroDev/Requests/MonitorApi/GetGoogleProductRequest.cs)</code>
+<code>[GetGoogleProductRequest](src/Cloro/Requests/MonitorApi/GetGoogleProductRequest.cs)</code>
 
 </dd>
 </dl>
@@ -545,9 +545,9 @@ catch (ApiException<GetGoogleProductError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GoogleProductResponse](src/CloroDev/Models/GoogleProductResponse.cs)</code>
+**OnSuccess**: <code>[GoogleProductResponse](src/Cloro/Models/GoogleProductResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[GetGoogleProductError](src/CloroDev/Errors/GetGoogleProductError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetGoogleProductError](src/Cloro/Errors/GetGoogleProductError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -583,15 +583,15 @@ try
 {
     var response = await client.MonitorApi.MonitorAiMode(new MonitorAiModeRequest
     {
-        Body = new V1MonitorAimodeRequest { Country = country, Gl = "some example string" },
+        Body = new AiModeMonitorRequest { Country = CountryCodeVariantCyaska.Ad },
     });
     // TODO: Handle 'response' of type AiModeMonitorResponse
 }
 catch (ApiException<MonitorAiModeError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -604,7 +604,7 @@ catch (ApiException<MonitorAiModeError> ex)
 <dl>
 <dd>
 
-<code>[MonitorAiModeRequest](src/CloroDev/Requests/MonitorApi/MonitorAiModeRequest.cs)</code>
+<code>[MonitorAiModeRequest](src/Cloro/Requests/MonitorApi/MonitorAiModeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -614,83 +614,9 @@ catch (ApiException<MonitorAiModeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AiModeMonitorResponse](src/CloroDev/Models/AiModeMonitorResponse.cs)</code>
+**OnSuccess**: <code>[AiModeMonitorResponse](src/Cloro/Models/AiModeMonitorResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorAiModeError](src/CloroDev/Errors/MonitorAiModeError.cs)&gt;</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>Task&lt;BingMonitorResponse&gt; MonitorBing(MonitorBingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Extract the organic results, the ads and the AI Overview (Bing's AI summary) from a Bing results page (bing.com/search), in the country you select. This is not Bing AI Mode: for the AI answer page at bing.com/copilotsearch, use `POST /v1/monitor/bing/aimode`.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-```csharp
-try
-{
-    var response = await client.MonitorApi.MonitorBing(new MonitorBingRequest
-    {
-        Body = new BingMonitorRequest
-        {
-            Query = "how to remove rust from cast iron",
-            Country = CountryCode5.Us,
-            Include = new IncludeBingMonitorRequest { Aioverview = true },
-        },
-    });
-    // TODO: Handle 'response' of type BingMonitorResponse
-}
-catch (ApiException<MonitorBingError> ex)
-{
-    if (ex.Error.TryGetRateLimitError(out var error))
-    {
-        // TODO: Handle 'error' of type RateLimitError
-    }
-}
-```
-
-</dd>
-</dl>
-
-### Request
-
-<dl>
-<dd>
-
-<code>[MonitorBingRequest](src/CloroDev/Requests/MonitorApi/MonitorBingRequest.cs)</code>
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**OnSuccess**: <code>[BingMonitorResponse](src/CloroDev/Models/BingMonitorResponse.cs)</code>
-
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorBingError](src/CloroDev/Errors/MonitorBingError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorAiModeError](src/Cloro/Errors/MonitorAiModeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -711,7 +637,7 @@ catch (ApiException<MonitorBingError> ex)
 <dl>
 <dd>
 
-Extract the answer, sources, citation pills, places and ads from Bing AI Mode (bing.com/copilotsearch) for a prompt, in the country you select.
+Extract the answer, sources and citation pills from Bing AI Mode (bing.com/copilotsearch) for a prompt, in the country you select.
 
 </dd>
 </dl>
@@ -726,15 +652,19 @@ try
 {
     var response = await client.MonitorApi.MonitorBingAiMode(new MonitorBingAiModeRequest
     {
-        Body = new BingAiModeMonitorRequest { Prompt = "some example string", Country = CountryCode6.Ad },
+        Body = new BingAiModeMonitorRequest
+        {
+            Prompt = "some example string",
+            Country = CountryCodeBingAiModeMonitorRequest.Ad,
+        },
     });
     // TODO: Handle 'response' of type BingAiModeMonitorResponse
 }
 catch (ApiException<MonitorBingAiModeError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -747,7 +677,7 @@ catch (ApiException<MonitorBingAiModeError> ex)
 <dl>
 <dd>
 
-<code>[MonitorBingAiModeRequest](src/CloroDev/Requests/MonitorApi/MonitorBingAiModeRequest.cs)</code>
+<code>[MonitorBingAiModeRequest](src/Cloro/Requests/MonitorApi/MonitorBingAiModeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -757,9 +687,9 @@ catch (ApiException<MonitorBingAiModeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BingAiModeMonitorResponse](src/CloroDev/Models/BingAiModeMonitorResponse.cs)</code>
+**OnSuccess**: <code>[BingAiModeMonitorResponse](src/Cloro/Models/BingAiModeMonitorResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorBingAiModeError](src/CloroDev/Errors/MonitorBingAiModeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorBingAiModeError](src/Cloro/Errors/MonitorBingAiModeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -795,15 +725,15 @@ try
 {
     var response = await client.MonitorApi.MonitorChatgpt(new MonitorChatgptRequest
     {
-        Body = new ChatGptMonitorRequest { Prompt = "some example string", Country = CountryCode1.Ad },
+        Body = new ChatGptMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
     });
     // TODO: Handle 'response' of type ChatGptMonitorResponse
 }
 catch (ApiException<MonitorChatgptError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -816,7 +746,7 @@ catch (ApiException<MonitorChatgptError> ex)
 <dl>
 <dd>
 
-<code>[MonitorChatgptRequest](src/CloroDev/Requests/MonitorApi/MonitorChatgptRequest.cs)</code>
+<code>[MonitorChatgptRequest](src/Cloro/Requests/MonitorApi/MonitorChatgptRequest.cs)</code>
 
 </dd>
 </dl>
@@ -826,9 +756,78 @@ catch (ApiException<MonitorChatgptError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ChatGptMonitorResponse](src/CloroDev/Models/ChatGptMonitorResponse.cs)</code>
+**OnSuccess**: <code>[ChatGptMonitorResponse](src/Cloro/Models/ChatGptMonitorResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorChatgptError](src/CloroDev/Errors/MonitorChatgptError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorChatgptError](src/Cloro/Errors/MonitorChatgptError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;CopilotMonitorResponse&gt; MonitorCopilot(MonitorCopilotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Extract structured data from Microsoft Copilot about your brand, products, or any topic across various regions
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.MonitorApi.MonitorCopilot(new MonitorCopilotRequest
+    {
+        Body = new CopilotMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
+    });
+    // TODO: Handle 'response' of type CopilotMonitorResponse
+}
+catch (ApiException<MonitorCopilotError> ex)
+{
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
+    {
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[MonitorCopilotRequest](src/Cloro/Requests/MonitorApi/MonitorCopilotRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[CopilotMonitorResponse](src/Cloro/Models/CopilotMonitorResponse.cs)</code>
+
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorCopilotError](src/Cloro/Errors/MonitorCopilotError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -864,15 +863,15 @@ try
 {
     var response = await client.MonitorApi.MonitorGemini(new MonitorGeminiRequest
     {
-        Body = new GeminiMonitorRequest { Prompt = "some example string", Country = CountryCode1.Ad },
+        Body = new GeminiMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
     });
     // TODO: Handle 'response' of type GeminiMonitorResponse
 }
 catch (ApiException<MonitorGeminiError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -885,7 +884,7 @@ catch (ApiException<MonitorGeminiError> ex)
 <dl>
 <dd>
 
-<code>[MonitorGeminiRequest](src/CloroDev/Requests/MonitorApi/MonitorGeminiRequest.cs)</code>
+<code>[MonitorGeminiRequest](src/Cloro/Requests/MonitorApi/MonitorGeminiRequest.cs)</code>
 
 </dd>
 </dl>
@@ -895,9 +894,9 @@ catch (ApiException<MonitorGeminiError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GeminiMonitorResponse](src/CloroDev/Models/GeminiMonitorResponse.cs)</code>
+**OnSuccess**: <code>[GeminiMonitorResponse](src/Cloro/Models/GeminiMonitorResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorGeminiError](src/CloroDev/Errors/MonitorGeminiError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGeminiError](src/Cloro/Errors/MonitorGeminiError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -933,21 +932,15 @@ try
 {
     var response = await client.MonitorApi.MonitorGoogle(new MonitorGoogleRequest
     {
-        Body = new V1MonitorGoogleRequest
-        {
-            Query = "some example string",
-            Url = "https://example.com",
-            Country = country,
-            Gl = "some example string",
-        },
+        Body = new GoogleMonitorRequest { Query = "some example string", Country = CountryCodeVariantOdecoj.Ad },
     });
     // TODO: Handle 'response' of type GoogleMonitorResponse
 }
 catch (ApiException<MonitorGoogleError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -960,7 +953,7 @@ catch (ApiException<MonitorGoogleError> ex)
 <dl>
 <dd>
 
-<code>[MonitorGoogleRequest](src/CloroDev/Requests/MonitorApi/MonitorGoogleRequest.cs)</code>
+<code>[MonitorGoogleRequest](src/Cloro/Requests/MonitorApi/MonitorGoogleRequest.cs)</code>
 
 </dd>
 </dl>
@@ -970,9 +963,9 @@ catch (ApiException<MonitorGoogleError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GoogleMonitorResponse](src/CloroDev/Models/GoogleMonitorResponse.cs)</code>
+**OnSuccess**: <code>[GoogleMonitorResponse](src/Cloro/Models/GoogleMonitorResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorGoogleError](src/CloroDev/Errors/MonitorGoogleError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGoogleError](src/Cloro/Errors/MonitorGoogleError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1008,15 +1001,15 @@ try
 {
     var response = await client.MonitorApi.MonitorGoogleNews(new MonitorGoogleNewsRequest
     {
-        Body = new V1MonitorGoogleNewsRequest { Country = country, Gl = "some example string" },
+        Body = new GoogleNewsMonitorRequest { Country = CountryCodeGoogleNewsMonitorRequest.Ad },
     });
     // TODO: Handle 'response' of type GoogleNewsMonitorResponse
 }
 catch (ApiException<MonitorGoogleNewsError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -1029,7 +1022,7 @@ catch (ApiException<MonitorGoogleNewsError> ex)
 <dl>
 <dd>
 
-<code>[MonitorGoogleNewsRequest](src/CloroDev/Requests/MonitorApi/MonitorGoogleNewsRequest.cs)</code>
+<code>[MonitorGoogleNewsRequest](src/Cloro/Requests/MonitorApi/MonitorGoogleNewsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1039,9 +1032,9 @@ catch (ApiException<MonitorGoogleNewsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[GoogleNewsMonitorResponse](src/CloroDev/Models/GoogleNewsMonitorResponse.cs)</code>
+**OnSuccess**: <code>[GoogleNewsMonitorResponse](src/Cloro/Models/GoogleNewsMonitorResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorGoogleNewsError](src/CloroDev/Errors/MonitorGoogleNewsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGoogleNewsError](src/Cloro/Errors/MonitorGoogleNewsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1052,7 +1045,7 @@ catch (ApiException<MonitorGoogleNewsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MetaAiMonitorResponse&gt; MonitorMetaAi(MonitorMetaAiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;GrokMonitorResponse&gt; MonitorGrok(MonitorGrokRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1062,7 +1055,7 @@ catch (ApiException<MonitorGoogleNewsError> ex)
 <dl>
 <dd>
 
-Extract the answer, sources and citation pills from Meta AI (meta.ai, logged out) for a prompt, in the country you select.
+Extract structured data from Grok — answer text and cited sources, including X/Twitter references — for any prompt across supported regions
 
 </dd>
 </dl>
@@ -1075,17 +1068,17 @@ Extract the answer, sources and citation pills from Meta AI (meta.ai, logged out
 ```csharp
 try
 {
-    var response = await client.MonitorApi.MonitorMetaAi(new MonitorMetaAiRequest
+    var response = await client.MonitorApi.MonitorGrok(new MonitorGrokRequest
     {
-        Body = new MetaAiMonitorRequest { Prompt = "some example string", Country = CountryCode7.Ad },
+        Body = new GrokMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
     });
-    // TODO: Handle 'response' of type MetaAiMonitorResponse
+    // TODO: Handle 'response' of type GrokMonitorResponse
 }
-catch (ApiException<MonitorMetaAiError> ex)
+catch (ApiException<MonitorGrokError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -1098,7 +1091,7 @@ catch (ApiException<MonitorMetaAiError> ex)
 <dl>
 <dd>
 
-<code>[MonitorMetaAiRequest](src/CloroDev/Requests/MonitorApi/MonitorMetaAiRequest.cs)</code>
+<code>[MonitorGrokRequest](src/Cloro/Requests/MonitorApi/MonitorGrokRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1108,9 +1101,9 @@ catch (ApiException<MonitorMetaAiError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MetaAiMonitorResponse](src/CloroDev/Models/MetaAiMonitorResponse.cs)</code>
+**OnSuccess**: <code>[GrokMonitorResponse](src/Cloro/Models/GrokMonitorResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[MonitorMetaAiError](src/CloroDev/Errors/MonitorMetaAiError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGrokError](src/Cloro/Errors/MonitorGrokError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1121,7 +1114,7 @@ catch (ApiException<MonitorMetaAiError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Webhook&gt; ResolveGoogleGoto(ResolveGoogleGotoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;PerplexityMonitorResponse&gt; MonitorPerplexity(MonitorPerplexityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1131,9 +1124,78 @@ catch (ApiException<MonitorMetaAiError> ex)
 <dl>
 <dd>
 
-Resolve one Google redirect link to its destination URL. Send the `redirectLink` that ships beside a link on a [Google Search](/api-reference/endpoint/monitor-google), [Google News](/api-reference/endpoint/monitor-google-news), or [AI Mode](/api-reference/endpoint/monitor-aimode) response, and the response gives you the URL it points to.
+Extract structured data from Perplexity AI about your brand, products, or any topic across various regions
 
-Costs 0 credits for paying customers (an active subscription or bought credits), with no sync surcharge. Each request resolves one link. If the link does not resolve, the call returns `502`, and you can retry it later.
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+```csharp
+try
+{
+    var response = await client.MonitorApi.MonitorPerplexity(new MonitorPerplexityRequest
+    {
+        Body = new PerplexityMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
+    });
+    // TODO: Handle 'response' of type PerplexityMonitorResponse
+}
+catch (ApiException<MonitorPerplexityError> ex)
+{
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
+    {
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
+### Request
+
+<dl>
+<dd>
+
+<code>[MonitorPerplexityRequest](src/Cloro/Requests/MonitorApi/MonitorPerplexityRequest.cs)</code>
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[PerplexityMonitorResponse](src/Cloro/Models/PerplexityMonitorResponse.cs)</code>
+
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorPerplexityError](src/Cloro/Errors/MonitorPerplexityError.cs)&gt;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>Task&lt;GoogleGotoResponse&gt; ResolveGoogleGoto(ResolveGoogleGotoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Resolve one Google redirect link to its destination URL. Send the `redirectLink` that ships beside every resolved link on a Google Search, Google News, or AI Mode response, and the response gives you the URL it points to.
+
+Charges no credits, does not use a concurrency slot, and counts against the per-second rate limit like any other call. Each request resolves one link, and Google gets at most 10 seconds to answer.
 
 </dd>
 </dl>
@@ -1148,15 +1210,15 @@ try
 {
     var response = await client.MonitorApi.ResolveGoogleGoto(new ResolveGoogleGotoRequest
     {
-        Body = new V1MonitorGoogleGotoRequest { Url = "https://example.com" },
+        Body = new GoogleGotoRequest { Url = "https://example.com" },
     });
-    // TODO: Handle 'response' of type Webhook
+    // TODO: Handle 'response' of type GoogleGotoResponse
 }
 catch (ApiException<ResolveGoogleGotoError> ex)
 {
-    if (ex.Error.TryGetRateLimitError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevMonitorApi(out var error))
     {
-        // TODO: Handle 'error' of type RateLimitError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevMonitorApi
     }
 }
 ```
@@ -1169,7 +1231,7 @@ catch (ApiException<ResolveGoogleGotoError> ex)
 <dl>
 <dd>
 
-<code>[ResolveGoogleGotoRequest](src/CloroDev/Requests/MonitorApi/ResolveGoogleGotoRequest.cs)</code>
+<code>[ResolveGoogleGotoRequest](src/Cloro/Requests/MonitorApi/ResolveGoogleGotoRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1179,9 +1241,9 @@ catch (ApiException<ResolveGoogleGotoError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Webhook](src/CloroDev/Models/Webhook.cs)</code>
+**OnSuccess**: <code>[GoogleGotoResponse](src/Cloro/Models/GoogleGotoResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[ResolveGoogleGotoError](src/CloroDev/Errors/ResolveGoogleGotoError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[ResolveGoogleGotoError](src/Cloro/Errors/ResolveGoogleGotoError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1193,7 +1255,7 @@ catch (ApiException<ResolveGoogleGotoError> ex)
 
 ## StatesApi
 
-> Source: [StatesApi](src/CloroDev/Api/StatesApi.cs)
+> Source: [StatesApi](src/Cloro/Api/StatesApi.cs)
 
 <details>
 <summary><code>Task&lt;IReadOnlyList&lt;V1StatesResponse&gt;&gt; GetStates(GetStatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -1224,9 +1286,9 @@ try
 }
 catch (ApiException<GetStatesError> ex)
 {
-    if (ex.Error.TryGetValidationError(out var error))
+    if (ex.Error.TryGetValidationErrorCloroDevCountriesApi(out var error))
     {
-        // TODO: Handle 'error' of type ValidationError
+        // TODO: Handle 'error' of type ValidationErrorCloroDevCountriesApi
     }
 }
 ```
@@ -1239,7 +1301,7 @@ catch (ApiException<GetStatesError> ex)
 <dl>
 <dd>
 
-<code>[GetStatesRequest](src/CloroDev/Requests/StatesApi/GetStatesRequest.cs)</code>
+<code>[GetStatesRequest](src/Cloro/Requests/StatesApi/GetStatesRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1249,9 +1311,9 @@ catch (ApiException<GetStatesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[V1StatesResponse](src/CloroDev/Models/V1StatesResponse.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[V1StatesResponse](src/Cloro/Models/V1StatesResponse.cs)&gt;</code>
 
-**OnError**: <code>[ApiException](src/CloroDev/Core/Exceptions/ApiException.cs)&lt;[GetStatesError](src/CloroDev/Errors/GetStatesError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetStatesError](src/Cloro/Errors/GetStatesError.cs)&gt;</code>
 
 </dd>
 </dl>
