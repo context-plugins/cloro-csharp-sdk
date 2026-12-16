@@ -9,8 +9,9 @@ public record BatchTaskFailureResult
     /// <summary>
     /// Indicates this task failed.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("success")]
-    public bool Success { get; } = false;
+    public bool Success { get; private init; } = false;
 
     /// <summary>
     /// The zero-based position of this task in the original request array.

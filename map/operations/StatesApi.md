@@ -13,6 +13,7 @@ Accessor: `client.StatesApi` · Source: `src/Cloro/Api/StatesApi.cs` · 1 operat
   - required: `Country`
 - **Query params (wire ← C#)**: `country` ← `Country`
 - **Returns**: `IReadOnlyList<V1StatesResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<V1StatesResponse>, GetStatesError>> GetStatesAsResult(GetStatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevCountriesApi([NotNullWhen(true)] out ValidationErrorCloroDevCountriesApi? value)` [400] · `TryGetAuthenticationErrorCloroDevCountriesApi([NotNullWhen(true)] out AuthenticationErrorCloroDevCountriesApi? value)` [401] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

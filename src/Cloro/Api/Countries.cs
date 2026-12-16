@@ -51,4 +51,30 @@ public sealed class Countries
             _auth.BearerAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List of countries
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="string"/> of <see cref="GetCountriesError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of all supported ISO 3166-1 alpha-2 country codes. Can be filtered by model to get countries available for specific AI providers.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<string>, GetCountriesError>> GetCountriesAsResult(GetCountriesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/countries"),
+            [],
+            [new Param("model", request.Model)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<string>>(),
+            GetCountriesError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
 }

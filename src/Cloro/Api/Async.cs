@@ -52,6 +52,30 @@ public sealed class Async
             cancellationToken);
 
     /// <summary>
+    /// Clear queued async tasks
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ClearQueueResponse"/> of <see cref="ClearAsyncQueueError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes every task still in the <c>QUEUED</c> state for the authenticated organization, letting you drain a pending backlog in one call instead of opening a support request. Tasks that are already <c>PROCESSING</c> are in-flight on a worker and are left untouched, as are <c>COMPLETED</c> and <c>FAILED</c> tasks. Queued tasks have not been charged, so clearing them does not affect your credit balance. The call is safe to repeat — if the queue is already empty it simply returns <c>cleared: 0</c>.
+    /// </remarks>
+    public Task<ApiResult<ClearQueueResponse, ClearAsyncQueueError>> ClearAsyncQueueAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/async/queue"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<ClearQueueResponse>(),
+            ClearAsyncQueueError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create async task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -66,6 +90,32 @@ public sealed class Async
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/async/task"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AsyncTaskCreateResponse>(),
+            CreateAsyncTaskError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create async task
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AsyncTaskCreateResponse"/> of <see cref="CreateAsyncTaskError"/> instance.</returns>
+    /// <remarks>
+    /// Submit an asynchronous task for background processing. Returns a task ID that you can use to poll for results or receive via webhook.
+    /// </remarks>
+    public Task<ApiResult<AsyncTaskCreateResponse, CreateAsyncTaskError>> CreateAsyncTaskAsResult(CreateAsyncTaskRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/async/task"),
             [],
             [],
@@ -106,6 +156,32 @@ public sealed class Async
             cancellationToken);
 
     /// <summary>
+    /// Create batch async tasks
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchTaskResponse"/> of <see cref="CreateBatchAsyncTasksError"/> instance.</returns>
+    /// <remarks>
+    /// Submit up to 500 async tasks in one request. Each task is validated independently, so one invalid task does not block the rest. Returns per-task results.
+    /// </remarks>
+    public Task<ApiResult<BatchTaskResponse, CreateBatchAsyncTasksError>> CreateBatchAsyncTasksAsResult(CreateBatchAsyncTasksRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/async/task/batch"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchTaskResponse>(),
+            CreateBatchAsyncTasksError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get async queue status
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -118,6 +194,30 @@ public sealed class Async
     public Task<AsyncStatusResponse> GetAsyncStatus(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/async/status"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AsyncStatusResponse>(),
+            GetAsyncStatusError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get async queue status
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AsyncStatusResponse"/> of <see cref="GetAsyncStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Get organization-wide async queue metrics including queued and processing task counts, and concurrency usage.
+    /// </remarks>
+    public Task<ApiResult<AsyncStatusResponse, GetAsyncStatusError>> GetAsyncStatusAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/async/status"),
             [],
             [],
@@ -145,6 +245,32 @@ public sealed class Async
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/async/task/{taskId}"),
+            [new TemplateParam("taskId", request.TaskId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TaskStatusResponse>(),
+            GetTaskStatusError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get async task status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TaskStatusResponse"/> of <see cref="GetTaskStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Poll the status and result of an asynchronous task by ID. Returns the task state and, once complete, the full structured result payload.
+    /// </remarks>
+    public Task<ApiResult<TaskStatusResponse, GetTaskStatusError>> GetTaskStatusAsResult(GetTaskStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/async/task/{taskId}"),
             [new TemplateParam("taskId", request.TaskId)],
             [],

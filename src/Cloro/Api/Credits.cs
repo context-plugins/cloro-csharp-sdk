@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Cloro.Core;
 using Cloro.Core.Exceptions;
+using Cloro.Core.Models;
 using Cloro.Core.Request;
 using Cloro.Core.Response;
 using Cloro.Errors;
@@ -36,6 +37,30 @@ public sealed class Credits
     public Task<CreditsResponse> GetCredits(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/credits"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CreditsResponse>(),
+            GetCreditsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get credit balance
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreditsResponse"/> of <see cref="GetCreditsError"/> instance.</returns>
+    /// <remarks>
+    /// Read your organization's current credit balance and billing cycle. Lets you observe your balance programmatically — including from async-only workloads — without making a sync /v1/monitor/* request just to inspect the X-Credits-Remaining header. The balance is cached and can lag by up to 60 seconds. Queued async tasks are re-checked against your live balance when the scheduler picks them up.
+    /// </remarks>
+    public Task<ApiResult<CreditsResponse, GetCreditsError>> GetCreditsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/credits"),
             [],
             [],

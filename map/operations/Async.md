@@ -11,6 +11,7 @@ Accessor: `client.Async` · Source: `src/Cloro/Api/Async.cs` · 5 operations
 - **Auth**: `options.BearerAuth`
 - **Signature**: `ClearAsyncQueue(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ClearQueueResponse`
+- **Result**: `Task<ApiResult<ClearQueueResponse, ClearAsyncQueueError>> ClearAsyncQueueAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ClearAsyncQueueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAuthenticationError([NotNullWhen(true)] out AuthenticationError? value)` [401] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Async` · Source: `src/Cloro/Api/Async.cs` · 5 operations
 - **Signature**: `CreateAsyncTask(CreateAsyncTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `AsyncTaskCreateResponse`
+- **Result**: `Task<ApiResult<AsyncTaskCreateResponse, CreateAsyncTaskError>> CreateAsyncTaskAsResult(CreateAsyncTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAsyncTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationError([NotNullWhen(true)] out ValidationError? value)` [400] · `TryGetAuthenticationError([NotNullWhen(true)] out AuthenticationError? value)` [401] · `TryGetForbiddenError([NotNullWhen(true)] out ForbiddenError? value)` [403] · `TryGetIdempotencyConflictError([NotNullWhen(true)] out IdempotencyConflictError? value)` [409] · `TryGetQueueLimitError([NotNullWhen(true)] out QueueLimitError? value)` [429] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Async` · Source: `src/Cloro/Api/Async.cs` · 5 operations
 - **Signature**: `CreateBatchAsyncTasks(CreateBatchAsyncTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `BatchTaskResponse`
+- **Result**: `Task<ApiResult<BatchTaskResponse, CreateBatchAsyncTasksError>> CreateBatchAsyncTasksAsResult(CreateBatchAsyncTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBatchAsyncTasksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationError([NotNullWhen(true)] out ValidationError? value)` [400] · `TryGetAuthenticationError([NotNullWhen(true)] out AuthenticationError? value)` [401] · `TryGetQueueLimitError([NotNullWhen(true)] out QueueLimitError? value)` [429] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.Async` · Source: `src/Cloro/Api/Async.cs` · 5 operations
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetAsyncStatus(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AsyncStatusResponse`
+- **Result**: `Task<ApiResult<AsyncStatusResponse, GetAsyncStatusError>> GetAsyncStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAsyncStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAuthenticationError([NotNullWhen(true)] out AuthenticationError? value)` [401] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +90,7 @@ Accessor: `client.Async` · Source: `src/Cloro/Api/Async.cs` · 5 operations
 - **Signature**: `GetTaskStatus(GetTaskStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TaskId`
 - **Returns**: `TaskStatusResponse`
+- **Result**: `Task<ApiResult<TaskStatusResponse, GetTaskStatusError>> GetTaskStatusAsResult(GetTaskStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTaskStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAuthenticationError([NotNullWhen(true)] out AuthenticationError? value)` [401] · `TryGetNotFoundError([NotNullWhen(true)] out NotFoundError? value)` [404] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

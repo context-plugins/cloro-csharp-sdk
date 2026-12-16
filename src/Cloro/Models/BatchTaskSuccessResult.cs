@@ -9,8 +9,9 @@ public record BatchTaskSuccessResult
     /// <summary>
     /// Indicates this task was created successfully.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("success")]
-    public bool Success { get; } = true;
+    public bool Success { get; private init; } = true;
 
     /// <summary>
     /// The zero-based position of this task in the original request array.

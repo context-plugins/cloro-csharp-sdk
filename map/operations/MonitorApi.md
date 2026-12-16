@@ -12,6 +12,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `GetGoogleProduct(GetGoogleProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `GoogleProductResponse`
+- **Result**: `Task<ApiResult<GoogleProductResponse, GetGoogleProductError>> GetGoogleProductAsResult(GetGoogleProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGoogleProductError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetNotFoundError([NotNullWhen(true)] out NotFoundError? value)` [404, 410] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetExternalServiceError([NotNullWhen(true)] out ExternalServiceError? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,6 +37,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorAiMode(MonitorAiModeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `AiModeMonitorResponse`
+- **Result**: `Task<ApiResult<AiModeMonitorResponse, MonitorAiModeError>> MonitorAiModeAsResult(MonitorAiModeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorAiModeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +60,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorBingAiMode(MonitorBingAiModeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `BingAiModeMonitorResponse`
+- **Result**: `Task<ApiResult<BingAiModeMonitorResponse, MonitorBingAiModeError>> MonitorBingAiModeAsResult(MonitorBingAiModeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorBingAiModeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +83,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorChatgpt(MonitorChatgptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ChatGptMonitorResponse`
+- **Result**: `Task<ApiResult<ChatGptMonitorResponse, MonitorChatgptError>> MonitorChatgptAsResult(MonitorChatgptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorChatgptError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +106,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorCopilot(MonitorCopilotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CopilotMonitorResponse`
+- **Result**: `Task<ApiResult<CopilotMonitorResponse, MonitorCopilotError>> MonitorCopilotAsResult(MonitorCopilotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorCopilotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -124,6 +129,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorGemini(MonitorGeminiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `GeminiMonitorResponse`
+- **Result**: `Task<ApiResult<GeminiMonitorResponse, MonitorGeminiError>> MonitorGeminiAsResult(MonitorGeminiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorGeminiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +152,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorGoogle(MonitorGoogleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `GoogleMonitorResponse`
+- **Result**: `Task<ApiResult<GoogleMonitorResponse, MonitorGoogleError>> MonitorGoogleAsResult(MonitorGoogleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorGoogleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -168,6 +175,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorGoogleNews(MonitorGoogleNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `GoogleNewsMonitorResponse`
+- **Result**: `Task<ApiResult<GoogleNewsMonitorResponse, MonitorGoogleNewsError>> MonitorGoogleNewsAsResult(MonitorGoogleNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorGoogleNewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -190,6 +198,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorGrok(MonitorGrokRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `GrokMonitorResponse`
+- **Result**: `Task<ApiResult<GrokMonitorResponse, MonitorGrokError>> MonitorGrokAsResult(MonitorGrokRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorGrokError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -212,6 +221,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `MonitorPerplexity(MonitorPerplexityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `PerplexityMonitorResponse`
+- **Result**: `Task<ApiResult<PerplexityMonitorResponse, MonitorPerplexityError>> MonitorPerplexityAsResult(MonitorPerplexityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorPerplexityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetForbiddenErrorCloroDevMonitorApi([NotNullWhen(true)] out ForbiddenErrorCloroDevMonitorApi? value)` [403] · `TryGetConcurrentLimitError([NotNullWhen(true)] out ConcurrentLimitError? value)` [429] · `TryGetCanceledError([NotNullWhen(true)] out CanceledError? value)` [499] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -234,6 +244,7 @@ Accessor: `client.MonitorApi` · Source: `src/Cloro/Api/MonitorApi.cs` · 11 ope
 - **Signature**: `ResolveGoogleGoto(ResolveGoogleGotoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `GoogleGotoResponse`
+- **Result**: `Task<ApiResult<GoogleGotoResponse, ResolveGoogleGotoError>> ResolveGoogleGotoAsResult(ResolveGoogleGotoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResolveGoogleGotoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationErrorCloroDevMonitorApi([NotNullWhen(true)] out ValidationErrorCloroDevMonitorApi? value)` [400] · `TryGetAuthenticationErrorCloroDevMonitorApi([NotNullWhen(true)] out AuthenticationErrorCloroDevMonitorApi? value)` [401] · `TryGetRateLimitErrorCloroDevMonitorApi([NotNullWhen(true)] out RateLimitErrorCloroDevMonitorApi? value)` [429] · `TryGetInternalErrorCloroDevCountriesApi([NotNullWhen(true)] out InternalErrorCloroDevCountriesApi? value)` [500] · `TryGetExternalServiceError([NotNullWhen(true)] out ExternalServiceError? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

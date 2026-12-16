@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<ClearAsyncQueueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Async.ClearAsyncQueueAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClearQueueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAuthenticationError(out var payload))
+    {
+        // TODO: Handle 'payload' of type AuthenticationError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -57,6 +81,8 @@ catch (ApiException<ClearAsyncQueueError> ex)
 **OnSuccess**: <code>[ClearQueueResponse](src/Cloro/Models/ClearQueueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[ClearAsyncQueueError](src/Cloro/Errors/ClearAsyncQueueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClearQueueResponse, ClearAsyncQueueError&gt;&gt; ClearAsyncQueueAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +141,40 @@ catch (ApiException<CreateAsyncTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Async.CreateAsyncTaskAsResult(new CreateAsyncTaskRequest
+{
+    Body = new BatchTaskRequest
+    {
+        TaskType = TaskType.Chatgpt,
+        Payload = new Dictionary<string, JsonElement>(),
+        Priority = 5,
+        IdempotencyKey = "your-custom-identifier-123",
+        Webhook = new Webhook { Url = "https://your-app.com/webhook-handler" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AsyncTaskCreateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +193,8 @@ catch (ApiException<CreateAsyncTaskError> ex)
 **OnSuccess**: <code>[AsyncTaskCreateResponse](src/Cloro/Models/AsyncTaskCreateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[CreateAsyncTaskError](src/Cloro/Errors/CreateAsyncTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AsyncTaskCreateResponse, CreateAsyncTaskError&gt;&gt; CreateAsyncTaskAsResult(CreateAsyncTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -200,6 +262,49 @@ catch (ApiException<CreateBatchAsyncTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Async.CreateBatchAsyncTasksAsResult(new CreateBatchAsyncTasksRequest
+{
+    Body = [
+        new BatchTaskRequest
+        {
+            TaskType = TaskType.Chatgpt,
+            Payload = new Dictionary<string, JsonElement>(),
+            Priority = 5,
+            IdempotencyKey = "batch-chatgpt-001",
+            Webhook = new Webhook { Url = "https://your-app.com/webhook-handler" },
+        },
+        new BatchTaskRequest
+        {
+            TaskType = TaskType.Perplexity,
+            Payload = new Dictionary<string, JsonElement>(),
+            Priority = 3,
+            IdempotencyKey = "batch-perplexity-001",
+        },
+    ],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchTaskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationError(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -218,6 +323,8 @@ catch (ApiException<CreateBatchAsyncTasksError> ex)
 **OnSuccess**: <code>[BatchTaskResponse](src/Cloro/Models/BatchTaskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[CreateBatchAsyncTasksError](src/Cloro/Errors/CreateBatchAsyncTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchTaskResponse, CreateBatchAsyncTasksError&gt;&gt; CreateBatchAsyncTasksAsResult(CreateBatchAsyncTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -266,6 +373,30 @@ catch (ApiException<GetAsyncStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Async.GetAsyncStatusAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AsyncStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAuthenticationError(out var payload))
+    {
+        // TODO: Handle 'payload' of type AuthenticationError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -274,6 +405,8 @@ catch (ApiException<GetAsyncStatusError> ex)
 **OnSuccess**: <code>[AsyncStatusResponse](src/Cloro/Models/AsyncStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetAsyncStatusError](src/Cloro/Errors/GetAsyncStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AsyncStatusResponse, GetAsyncStatusError&gt;&gt; GetAsyncStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -325,6 +458,33 @@ catch (ApiException<GetTaskStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Async.GetTaskStatusAsResult(new GetTaskStatusRequest
+{
+    TaskId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TaskStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAuthenticationError(out var payload))
+    {
+        // TODO: Handle 'payload' of type AuthenticationError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -343,6 +503,8 @@ catch (ApiException<GetTaskStatusError> ex)
 **OnSuccess**: <code>[TaskStatusResponse](src/Cloro/Models/TaskStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetTaskStatusError](src/Cloro/Errors/GetTaskStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TaskStatusResponse, GetTaskStatusError&gt;&gt; GetTaskStatusAsResult(GetTaskStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +557,30 @@ catch (ApiException<GetCountriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Countries.GetCountriesAsResult(new GetCountriesRequest { Model = Model.Chatgpt });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<string>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevCountriesApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevCountriesApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +599,8 @@ catch (ApiException<GetCountriesError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;string&gt;</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetCountriesError](src/Cloro/Errors/GetCountriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;string&gt;, GetCountriesError&gt;&gt; GetCountriesAsResult(GetCountriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -465,6 +653,30 @@ catch (ApiException<GetCreditsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Credits.GetCreditsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreditsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAuthenticationErrorCloroDevCreditsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type AuthenticationErrorCloroDevCreditsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -473,6 +685,8 @@ catch (ApiException<GetCreditsError> ex)
 **OnSuccess**: <code>[CreditsResponse](src/Cloro/Models/CreditsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetCreditsError](src/Cloro/Errors/GetCreditsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreditsResponse, GetCreditsError&gt;&gt; GetCreditsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -530,6 +744,33 @@ catch (ApiException<GetGoogleProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.GetGoogleProductAsResult(new GetGoogleProductRequest
+{
+    Body = new GoogleProductRequest { ProductResultToken = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GoogleProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -548,6 +789,8 @@ catch (ApiException<GetGoogleProductError> ex)
 **OnSuccess**: <code>[GoogleProductResponse](src/Cloro/Models/GoogleProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetGoogleProductError](src/Cloro/Errors/GetGoogleProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GoogleProductResponse, GetGoogleProductError&gt;&gt; GetGoogleProductAsResult(GetGoogleProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -599,6 +842,33 @@ catch (ApiException<MonitorAiModeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorAiModeAsResult(new MonitorAiModeRequest
+{
+    Body = new AiModeMonitorRequest { Country = CountryCodeVariantCyaska.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AiModeMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -617,6 +887,8 @@ catch (ApiException<MonitorAiModeError> ex)
 **OnSuccess**: <code>[AiModeMonitorResponse](src/Cloro/Models/AiModeMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorAiModeError](src/Cloro/Errors/MonitorAiModeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AiModeMonitorResponse, MonitorAiModeError&gt;&gt; MonitorAiModeAsResult(MonitorAiModeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -672,6 +944,37 @@ catch (ApiException<MonitorBingAiModeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorBingAiModeAsResult(new MonitorBingAiModeRequest
+{
+    Body = new BingAiModeMonitorRequest
+    {
+        Prompt = "some example string",
+        Country = CountryCodeBingAiModeMonitorRequest.Ad,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BingAiModeMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -690,6 +993,8 @@ catch (ApiException<MonitorBingAiModeError> ex)
 **OnSuccess**: <code>[BingAiModeMonitorResponse](src/Cloro/Models/BingAiModeMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorBingAiModeError](src/Cloro/Errors/MonitorBingAiModeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BingAiModeMonitorResponse, MonitorBingAiModeError&gt;&gt; MonitorBingAiModeAsResult(MonitorBingAiModeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -741,6 +1046,33 @@ catch (ApiException<MonitorChatgptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorChatgptAsResult(new MonitorChatgptRequest
+{
+    Body = new ChatGptMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ChatGptMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -759,6 +1091,8 @@ catch (ApiException<MonitorChatgptError> ex)
 **OnSuccess**: <code>[ChatGptMonitorResponse](src/Cloro/Models/ChatGptMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorChatgptError](src/Cloro/Errors/MonitorChatgptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ChatGptMonitorResponse, MonitorChatgptError&gt;&gt; MonitorChatgptAsResult(MonitorChatgptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -810,6 +1144,33 @@ catch (ApiException<MonitorCopilotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorCopilotAsResult(new MonitorCopilotRequest
+{
+    Body = new CopilotMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CopilotMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -828,6 +1189,8 @@ catch (ApiException<MonitorCopilotError> ex)
 **OnSuccess**: <code>[CopilotMonitorResponse](src/Cloro/Models/CopilotMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorCopilotError](src/Cloro/Errors/MonitorCopilotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CopilotMonitorResponse, MonitorCopilotError&gt;&gt; MonitorCopilotAsResult(MonitorCopilotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -879,6 +1242,33 @@ catch (ApiException<MonitorGeminiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorGeminiAsResult(new MonitorGeminiRequest
+{
+    Body = new GeminiMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GeminiMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -897,6 +1287,8 @@ catch (ApiException<MonitorGeminiError> ex)
 **OnSuccess**: <code>[GeminiMonitorResponse](src/Cloro/Models/GeminiMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGeminiError](src/Cloro/Errors/MonitorGeminiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GeminiMonitorResponse, MonitorGeminiError&gt;&gt; MonitorGeminiAsResult(MonitorGeminiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -948,6 +1340,33 @@ catch (ApiException<MonitorGoogleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorGoogleAsResult(new MonitorGoogleRequest
+{
+    Body = new GoogleMonitorRequest { Query = "some example string", Country = CountryCodeVariantOdecoj.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GoogleMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -966,6 +1385,8 @@ catch (ApiException<MonitorGoogleError> ex)
 **OnSuccess**: <code>[GoogleMonitorResponse](src/Cloro/Models/GoogleMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGoogleError](src/Cloro/Errors/MonitorGoogleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GoogleMonitorResponse, MonitorGoogleError&gt;&gt; MonitorGoogleAsResult(MonitorGoogleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1017,6 +1438,33 @@ catch (ApiException<MonitorGoogleNewsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorGoogleNewsAsResult(new MonitorGoogleNewsRequest
+{
+    Body = new GoogleNewsMonitorRequest { Country = CountryCodeGoogleNewsMonitorRequest.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GoogleNewsMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1035,6 +1483,8 @@ catch (ApiException<MonitorGoogleNewsError> ex)
 **OnSuccess**: <code>[GoogleNewsMonitorResponse](src/Cloro/Models/GoogleNewsMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGoogleNewsError](src/Cloro/Errors/MonitorGoogleNewsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GoogleNewsMonitorResponse, MonitorGoogleNewsError&gt;&gt; MonitorGoogleNewsAsResult(MonitorGoogleNewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1086,6 +1536,33 @@ catch (ApiException<MonitorGrokError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorGrokAsResult(new MonitorGrokRequest
+{
+    Body = new GrokMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GrokMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1104,6 +1581,8 @@ catch (ApiException<MonitorGrokError> ex)
 **OnSuccess**: <code>[GrokMonitorResponse](src/Cloro/Models/GrokMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorGrokError](src/Cloro/Errors/MonitorGrokError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GrokMonitorResponse, MonitorGrokError&gt;&gt; MonitorGrokAsResult(MonitorGrokRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1155,6 +1634,33 @@ catch (ApiException<MonitorPerplexityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.MonitorPerplexityAsResult(new MonitorPerplexityRequest
+{
+    Body = new PerplexityMonitorRequest { Prompt = "some example string", Country = CountryCodeVariantCyaska.Ad },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PerplexityMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1173,6 +1679,8 @@ catch (ApiException<MonitorPerplexityError> ex)
 **OnSuccess**: <code>[PerplexityMonitorResponse](src/Cloro/Models/PerplexityMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[MonitorPerplexityError](src/Cloro/Errors/MonitorPerplexityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PerplexityMonitorResponse, MonitorPerplexityError&gt;&gt; MonitorPerplexityAsResult(MonitorPerplexityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1226,6 +1734,33 @@ catch (ApiException<ResolveGoogleGotoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MonitorApi.ResolveGoogleGotoAsResult(new ResolveGoogleGotoRequest
+{
+    Body = new GoogleGotoRequest { Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GoogleGotoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevMonitorApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevMonitorApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1244,6 +1779,8 @@ catch (ApiException<ResolveGoogleGotoError> ex)
 **OnSuccess**: <code>[GoogleGotoResponse](src/Cloro/Models/GoogleGotoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[ResolveGoogleGotoError](src/Cloro/Errors/ResolveGoogleGotoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GoogleGotoResponse, ResolveGoogleGotoError&gt;&gt; ResolveGoogleGotoAsResult(ResolveGoogleGotoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1296,6 +1833,30 @@ catch (ApiException<GetStatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StatesApi.GetStatesAsResult(new GetStatesRequest { Country = "US" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<V1StatesResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationErrorCloroDevCountriesApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationErrorCloroDevCountriesApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1314,6 +1875,8 @@ catch (ApiException<GetStatesError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[V1StatesResponse](src/Cloro/Models/V1StatesResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Cloro/Core/Exceptions/ApiException.cs)&lt;[GetStatesError](src/Cloro/Errors/GetStatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;V1StatesResponse&gt;, GetStatesError&gt;&gt; GetStatesAsResult(GetStatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

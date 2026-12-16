@@ -52,4 +52,30 @@ public sealed class StatesApi
             _auth.BearerAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List of states
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="V1StatesResponse"/> of <see cref="GetStatesError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of US states supported for state-level geo-targeting. Only US is currently supported — other country values return an empty array.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<V1StatesResponse>, GetStatesError>> GetStatesAsResult(GetStatesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/states"),
+            [],
+            [new Param("country", request.Country)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<V1StatesResponse>>(),
+            GetStatesError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
 }

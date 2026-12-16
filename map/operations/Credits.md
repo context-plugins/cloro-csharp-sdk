@@ -11,6 +11,7 @@ Accessor: `client.Credits` · Source: `src/Cloro/Api/Credits.cs` · 1 operation
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetCredits(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreditsResponse`
+- **Result**: `Task<ApiResult<CreditsResponse, GetCreditsError>> GetCreditsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCreditsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAuthenticationErrorCloroDevCreditsApi([NotNullWhen(true)] out AuthenticationErrorCloroDevCreditsApi? value)` [401] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetInternalError([NotNullWhen(true)] out InternalError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

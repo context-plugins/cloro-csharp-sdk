@@ -6,8 +6,9 @@ namespace Cloro.Models;
 
 public record ErrorQueueLimitErrorError
 {
+    [JsonInclude]
     [JsonPropertyName("code")]
-    public string Code { get; } = "QUEUE_LIMIT_EXCEEDED";
+    public string Code { get; private init; } = "QUEUE_LIMIT_EXCEEDED";
 
     [JsonPropertyName("message")]
     public required string Message
